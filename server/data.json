@@ -1,0 +1,508 @@
+{
+  "pendingRequests": [
+    {
+      "id": 123456789,
+      "userEmail": "testuser@gmail.com",
+      "userName": "Test User",
+      "courseId": 1,
+      "courseName": "Artificial Intelligence",
+      "amount": 9499,
+      "timestamp": "2026-03-09T12:00:00.000Z",
+      "status": "completed"
+    },
+    {
+      "id": 1773119400748,
+      "userEmail": "itslovelyamrit143@gmail.com",
+      "userName": "itslovelyamrit143",
+      "courseId": 1,
+      "courseName": "Artificial Intelligence",
+      "amount": 9499,
+      "timestamp": "2026-03-10T05:10:00.748Z",
+      "status": "completed"
+    },
+    {
+      "id": 1773119427053,
+      "userEmail": "itslovelyamrit143@gmail.com",
+      "userName": "itslovelyamrit143",
+      "courseId": 2,
+      "courseName": "AutoCAD",
+      "amount": 7999,
+      "timestamp": "2026-03-10T05:10:27.053Z",
+      "status": "completed"
+    },
+    {
+      "id": 1773122022344,
+      "userEmail": "amritmarichamy18@gmail.com",
+      "userName": "Admin",
+      "courseId": 8,
+      "courseName": "Finance",
+      "amount": 6999,
+      "timestamp": "2026-03-10T05:53:42.344Z",
+      "status": "completed"
+    },
+    {
+      "id": 1773123256225,
+      "userEmail": "karthika.ananth30@gmail.com",
+      "userName": "karthika.ananth30",
+      "courseId": 22,
+      "courseName": "English Communication",
+      "amount": 1,
+      "timestamp": "2026-03-10T06:14:16.225Z",
+      "status": "completed"
+    },
+    {
+      "id": 1773123592436,
+      "userEmail": "karthika.ananth30@gmail.com",
+      "userName": "karthika.ananth30",
+      "courseId": 22,
+      "courseName": "English Communication",
+      "amount": 1,
+      "timestamp": "2026-03-10T06:19:52.436Z",
+      "status": "completed"
+    },
+    {
+      "id": 1773129103888,
+      "userEmail": "guhan.karthik@terratern.com",
+      "userName": "guhan.karthik",
+      "courseId": 4,
+      "courseName": "Cyber Security",
+      "amount": 8999,
+      "timestamp": "2026-03-10T07:51:43.888Z",
+      "status": "completed"
+    },
+    {
+      "id": 1773130011246,
+      "userEmail": "guhan.karthik@terratern.com",
+      "userName": "guhan.karthik",
+      "courseId": 5,
+      "courseName": "Data Science",
+      "amount": 8999,
+      "timestamp": "2026-03-10T08:06:51.246Z",
+      "status": "completed"
+    },
+    {
+      "id": 1773130105301,
+      "userEmail": "guhan.karthik@terratern.com",
+      "userName": "guhan.karthik",
+      "courseId": 19,
+      "courseName": "UI/UX & Graphic Design",
+      "amount": 8499,
+      "timestamp": "2026-03-10T08:08:25.301Z",
+      "status": "completed"
+    },
+    {
+      "id": 1773130475406,
+      "userEmail": "guhan.karthik@terratern.com",
+      "userName": "guhan.karthik",
+      "courseId": 7,
+      "courseName": "Embedded System",
+      "amount": 8999,
+      "timestamp": "2026-03-10T08:14:35.406Z",
+      "status": "completed"
+    },
+    {
+      "id": 1773135318502,
+      "userEmail": "guhan.karthik@terratern.com",
+      "userName": "guhan.karthik",
+      "courseId": 20,
+      "courseName": "Very Large Scale Integration (VLSI)",
+      "amount": 8499,
+      "timestamp": "2026-03-10T09:35:18.502Z",
+      "status": "completed"
+    },
+    {
+      "id": 1773137855459,
+      "userEmail": "amritmarichamy18@gmail.com",
+      "userName": "Admin",
+      "courseId": 1,
+      "courseName": "Artificial Intelligence",
+      "amount": 9499,
+      "timestamp": "2026-03-10T10:17:35.459Z",
+      "status": "completed"
+    },
+    {
+      "id": 1773915248778,
+      "userEmail": "santhoshkumar.m326@gmail.com",
+      "userName": "santhoshkumar.m326",
+      "courseId": 12,
+      "courseName": "Internet of Things",
+      "amount": 8999,
+      "timestamp": "2026-03-19T10:14:08.778Z",
+      "status": "completed"
+    },
+    {
+      "id": 1773915392612,
+      "userEmail": "santhoshkumar.m326@gmail.com",
+      "userName": "santhoshkumar.m326",
+      "courseId": 3,
+      "courseName": "Cloud Computing",
+      "amount": 8499,
+      "timestamp": "2026-03-19T10:16:32.612Z",
+      "status": "completed"
+    },
+    {
+      "id": 1773918506491,
+      "userEmail": "swedha.boopathy1@gmail.com",
+      "userName": "swedha.boopathy1",
+      "courseId": 2,
+      "courseName": "AutoCAD",
+      "amount": 7999,
+      "timestamp": "2026-03-19T11:08:26.491Z",
+      "status": "completed"
+    },
+    {
+      "id": 1773918594595,
+      "userEmail": "swedha.boopathy1@gmail.com",
+      "userName": "swedha.boopathy1",
+      "courseId": 2,
+      "courseName": "AutoCAD",
+      "amount": 7999,
+      "timestamp": "2026-03-19T11:09:54.595Z",
+      "status": "completed"
+    },
+    {
+      "id": 1773919643223,
+      "userEmail": "swedha.boopathy1@gmail.com",
+      "userName": "swedha.boopathy1",
+      "courseId": 8,
+      "courseName": "Finance",
+      "amount": 6999,
+      "timestamp": "2026-03-19T11:27:23.223Z",
+      "status": "completed"
+    },
+    {
+      "id": 1773919685138,
+      "userEmail": "swedha.boopathy1@gmail.com",
+      "userName": "swedha.boopathy1",
+      "courseId": 5,
+      "courseName": "Data Science",
+      "amount": 8999,
+      "timestamp": "2026-03-19T11:28:05.138Z",
+      "status": "completed"
+    },
+    {
+      "id": 1773919828547,
+      "userEmail": "swedha.boopathy1@gmail.com",
+      "userName": "swedha.boopathy1",
+      "courseId": 10,
+      "courseName": "Human Resource Management",
+      "amount": 7499,
+      "timestamp": "2026-03-19T11:30:28.547Z",
+      "status": "completed"
+    },
+    {
+      "id": 1773920001082,
+      "userEmail": "swedha.boopathy1@gmail.com",
+      "userName": "swedha.boopathy1",
+      "courseId": 1,
+      "courseName": "Artificial Intelligence",
+      "amount": 9499,
+      "timestamp": "2026-03-19T11:33:21.082Z",
+      "status": "completed"
+    },
+    {
+      "id": 1773920012777,
+      "userEmail": "swedha.boopathy1@gmail.com",
+      "userName": "swedha.boopathy1",
+      "courseId": 3,
+      "courseName": "Cloud Computing",
+      "amount": 8499,
+      "timestamp": "2026-03-19T11:33:32.777Z",
+      "status": "completed"
+    },
+    {
+      "id": 1774528909419,
+      "userEmail": "amritmarichamy@gmail.com",
+      "userName": "amritmarichamy",
+      "courseId": 2,
+      "courseName": "AutoCAD",
+      "amount": 7999,
+      "timestamp": "2026-03-26T12:41:49.419Z",
+      "status": "completed"
+    }
+  ],
+  "enrollments": {
+    "karthika.ananth30@gmail.com": [
+      2,
+      11,
+      22,
+      17,
+      12
+    ],
+    "itslovelyamrit143@gmail.com": [
+      22,
+      1,
+      2
+    ],
+    "guhan.karthik@terratern.com": [
+      5,
+      4,
+      19,
+      7,
+      20
+    ],
+    "amritmarichamy18@gmail.com": [
+      1,
+      8
+    ],
+    "santhoshkumar.m326@gmail.com": [
+      12,
+      3
+    ],
+    "testuser@gmail.com": [
+      1
+    ],
+    "swedha.boopathy1@gmail.com": [
+      2,
+      8,
+      5,
+      10,
+      3,
+      1
+    ],
+    "amritmarichamy@gmail.com": [
+      2
+    ]
+  },
+  "users": {
+    "itslovelyamrit143@gmail.com": {
+      "email": "itslovelyamrit143@gmail.com",
+      "role": "user",
+      "name": "itslovelyamrit143",
+      "lastLogin": "2026-03-10T05:09:43.621Z"
+    },
+    "guhan.karthik@terratern.com": {
+      "email": "guhan.karthik@terratern.com",
+      "role": "user",
+      "name": "guhan.karthik",
+      "lastLogin": "2026-03-10T07:42:50.022Z"
+    },
+    "amritmarichamy18@gmail.com": {
+      "email": "amritmarichamy18@gmail.com",
+      "role": "user",
+      "name": "amritmarichamy18",
+      "lastLogin": "2026-03-26T17:06:55.915Z"
+    },
+    "amrit.marichamy@terratern.com": {
+      "email": "amrit.marichamy@terratern.com",
+      "role": "user",
+      "name": "amrit.marichamy",
+      "lastLogin": "2026-03-19T07:07:26.296Z"
+    },
+    "santhoshkumar.m326@gmail.com": {
+      "email": "santhoshkumar.m326@gmail.com",
+      "role": "user",
+      "name": "santhoshkumar.m326",
+      "lastLogin": "2026-03-19T10:12:27.809Z"
+    },
+    "swedha.boopathy1@gmail.com": {
+      "email": "swedha.boopathy1@gmail.com",
+      "role": "user",
+      "name": "swedha.boopathy1",
+      "lastLogin": "2026-03-19T11:21:48.165Z"
+    },
+    "amritmarichamy@gmail.com": {
+      "email": "amritmarichamy@gmail.com",
+      "role": "user",
+      "name": "amritmarichamy",
+      "lastLogin": "2026-03-26T19:15:11.602Z"
+    },
+    "supportcramy@gmail.com": {
+      "email": "supportcramy@gmail.com",
+      "role": "admin",
+      "name": "Admin",
+      "lastLogin": "2026-03-26T18:55:08.267Z"
+    }
+  },
+  "courseBrochures": {
+    "1": "/uploads/brochure-1773061602899-762217258.pdf",
+    "2": "/uploads/brochure-1773061610618-588256180.pdf",
+    "3": "/uploads/brochure-1773061653450-932266203.pdf",
+    "4": "/uploads/brochure-1773061662767-138959331.pdf",
+    "5": "/uploads/brochure-1773061674063-392870624.pdf",
+    "6": "/uploads/brochure-1773061681269-22249253.pdf",
+    "7": "/uploads/brochure-1773061688748-303691170.pdf",
+    "8": "/uploads/brochure-1773061696501-718302131.pdf",
+    "9": "/uploads/brochure-1773061701906-276039808.pdf",
+    "10": "/uploads/brochure-1773061708041-360305390.pdf",
+    "11": "/uploads/brochure-1773061713168-550483178.pdf",
+    "12": "/uploads/brochure-1773061719761-544189496.pdf",
+    "13": "/uploads/brochure-1773061724639-691253867.pdf",
+    "14": "/uploads/brochure-1773061729859-43079756.pdf",
+    "15": "/uploads/brochure-1773061735926-700735215.pdf",
+    "16": "/uploads/brochure-1773061741093-186755013.pdf",
+    "17": "/uploads/brochure-1773061745850-363415927.pdf",
+    "18": "/uploads/brochure-1773061752834-382700691.pdf",
+    "19": "/uploads/brochure-1773061757718-234748602.pdf",
+    "20": "/uploads/brochure-1773061763173-962176403.pdf",
+    "21": "/uploads/brochure-1773061768231-168240533.pdf"
+  },
+  "courses": [
+    {
+      "id": 1,
+      "name": "Artificial Intelligence",
+      "price": 9499,
+      "duration": "4 Months",
+      "level": "Advanced",
+      "category": "AI & ML",
+      "enrolled": 124,
+      "image": "/assets/ai.png",
+      "desc": "A comprehensive course covering the fundamentals of artificial intelligence, from Python programming basics to advanced machine learning, neural networks, and generative AI. This hands-on program equips you with essential skills in data analysis, statistical modeling, supervised and unsupervised learning, NLP, and modern generative AI technologies through practical implementations and real-world projects.",
+      "curriculum": [
+        "Python (Internals, Do’s and Don’ts), Architecture, Data Structure",
+        "Installation of Anaconda",
+        "Prompt Jupyter Notebook – An Overview",
+        "Shortcut keys in Jupyter Notebook",
+        "Data Types in Python",
+        "Reading & Writing files in Python",
+        "Rules for Naming Variables",
+        "Loops and Conditionals in Python",
+        "Data Analysis, Manipulation with NumPy",
+        "Pandas (Python Data Science Package)",
+        "Exploratory Data Visualization in Python",
+        "Statistical Thinking in Python (Part 1)",
+        "Supervised & Unsupervised Learning",
+        "Pre-processing for Machine Learning in Python",
+        "Tree-Based Models (Classification and Regression Trees)",
+        "Fundamentals of Neural Networks & Projects Discussion",
+        "Basics of NLP (Natural Language Processing)",
+        "Basics of Generative AI"
+      ],
+      "benefits": [
+        "Master Python programming and libraries",
+        "Build machine learning models effectively",
+        "Analyze data with statistical techniques",
+        "Understand neural networks and deeplearning",
+        "Explore generative AI and NLP"
+      ],
+      "faqs": [
+        {
+          "q": "Is any prior programming experience required?",
+          "a": "No, we start from the absolute basics of Python before moving to complex AI concepts."
+        },
+        {
+          "q": "Will I get to work on real projects?",
+          "a": "Yes, you will work on multiple hands-on projects including predictive modeling and NLP applications."
+        },
+        {
+          "q": "What tools will I learn?",
+          "a": "You'll master Python, Jupyter Notebooks, NumPy, Pandas, Scikit-learn, and more."
+        }
+      ],
+      "brochureUrl": "/brochures/ai_brochure.pdf"
+    },
+    {
+      "id": 22,
+      "name": "English Communication",
+      "price": 5999,
+      "duration": "4 Weeks",
+      "level": "Beginner",
+      "category": "Soft Skills",
+      "enrolled": 450,
+      "desc": "Improve your English fluency and professional communication. Master public speaking, professional writing, and everyday conversation.",
+      "curriculum": [
+        "Grammar Fundamentals",
+        "Daily Conversation Practice",
+        "Professional Email Writing",
+        "Public Speaking Techniques",
+        "Vocabulary Building",
+        "Body Language & Soft Skills"
+      ],
+      "benefits": [
+        "Speak English confidently",
+        "Master professional writing",
+        "Improve public speaking",
+        "Enhance career prospects"
+      ],
+      "faqs": [
+        {
+          "q": "Is this for absolute beginners?",
+          "a": "Yes, we help you build confidence from the ground up."
+        },
+        {
+          "q": "Will this help with workplace English?",
+          "a": "Yes — we cover meetings, email, and presentations used in real companies."
+        }
+      ]
+    }
+  ],
+  "contactEnquiries": [
+    {
+      "id": "enq-1774542257403",
+      "name": "T",
+      "email": "t@example.com",
+      "phone": "",
+      "workExperience": "",
+      "courseInterest": "",
+      "subject": "",
+      "message": "",
+      "createdAt": "2026-03-26T16:24:17.403Z"
+    },
+    {
+      "id": "enq-1774544314599",
+      "name": "Amrit Marichamy",
+      "email": "amritmarichamy@gmail.com",
+      "phone": "+919360155828",
+      "workExperience": "3-5",
+      "courseInterest": "AutoCAD",
+      "subject": "adfa",
+      "message": "adfcad",
+      "createdAt": "2026-03-26T16:58:34.599Z"
+    },
+    {
+      "id": "enq-1774544366891",
+      "name": "Amrit Marichamy",
+      "email": "amritmarichamy@gmail.com",
+      "phone": "+919360155828",
+      "workExperience": "3-5",
+      "courseInterest": "Cloud Computing",
+      "subject": "bdxfvbgszxfb",
+      "message": "zxsv  zsfv",
+      "createdAt": "2026-03-26T16:59:26.891Z"
+    },
+    {
+      "id": "enq-1774547236830",
+      "name": "Amrit Marichamy",
+      "email": "amritmarichamy18@gmail.com",
+      "phone": "+919360155828",
+      "workExperience": "3-5",
+      "courseInterest": "Select course interest",
+      "subject": "XX",
+      "message": "ACACAC",
+      "createdAt": "2026-03-26T17:47:16.830Z"
+    },
+    {
+      "id": "enq-1774548682484",
+      "name": "Amrit",
+      "email": "amritmarichamy@gmail.com",
+      "phone": "9390155828",
+      "workExperience": "1-3",
+      "courseInterest": "UI/UX & Graphic Design",
+      "subject": "Website visit — career enquiry",
+      "message": "Ushsbs",
+      "createdAt": "2026-03-26T18:11:22.484Z"
+    },
+    {
+      "id": "enq-1774550187335",
+      "name": "Amrit Marichamy",
+      "email": "amritmarichamy@gmail.com",
+      "phone": "+919360155828",
+      "workExperience": "5-7",
+      "courseInterest": "Psychology",
+      "subject": "Website visit — career enquiry",
+      "message": "sadefvgasdfc",
+      "createdAt": "2026-03-26T18:36:27.335Z"
+    },
+    {
+      "id": "enq-1774550551929",
+      "name": "support",
+      "email": "amritmarichamy@gmail.com",
+      "phone": "9360155828",
+      "workExperience": "1-3",
+      "courseInterest": "English Communication",
+      "subject": "Website visit — career enquiry",
+      "message": "zvcsadcac",
+      "createdAt": "2026-03-26T18:42:31.929Z"
+    }
+  ]
+}
