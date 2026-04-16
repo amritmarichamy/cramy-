@@ -4,7 +4,7 @@ import Tag from "./Tag";
 const PHASES = [
     {
         phase: "01",
-        title: "Foundation & onboarding",
+        title: "Onboarding And Foundation",
         weeks: "Weeks 1–3",
         detail: "Skill baseline, roadmap, and mentor match so every session builds on the last.",
     },

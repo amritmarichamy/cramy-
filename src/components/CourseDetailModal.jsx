@@ -1,10 +1,27 @@
+import { useState, useEffect } from "react";
 import T from "../theme/theme";
 import Btn from "./Btn";
 import Tag from "./Tag";
 import { resolveBrochureUrl } from "../config/api";
+import ResilientImg from "./ResilientImg";
+import CourseMediaBrandMark from "./CourseMediaBrandMark";
+import { getCourseImageUrls } from "../utils/courseImageUrls";
+import { mergeCourseFaqs } from "../utils/courseFaqs";
+import { formatCourseSegregation } from "../utils/courseSegregation";
+import CourseJobOutlookChart from "./CourseJobOutlookChart";
 
 export default function CourseDetailModal({ course, onClose, onEnroll, enrolled }) {
+    const [heroExhausted, setHeroExhausted] = useState(false);
+    const heroUrls = course ? getCourseImageUrls(course) : [];
+
+    useEffect(() => {
+        setHeroExhausted(false);
+    }, [course?.id]);
+
     if (!course) return null;
+
+    const faqs = mergeCourseFaqs(course, 6);
+    const segregation = formatCourseSegregation(course);
 
     const openBrochure = () => {
         const href = resolveBrochureUrl(course.brochureUrl);
@@ -41,58 +58,82 @@ export default function CourseDetailModal({ course, onClose, onEnroll, enrolled 
                     textAlign: "center"
                 }}>
                     <div style={{ maxWidth: 900, margin: "0 auto" }}>
-                        <Tag color={T.primary}>{course.category}</Tag>
+                        <div style={{ display: "flex", flexWrap: "wrap", gap: 10, justifyContent: "center", marginBottom: 8 }}>
+                            <Tag color={T.primary}>{segregation}</Tag>
+                            <Tag color={T.secondary}>Certificate included</Tag>
+                            {course.offerPromo?.code && (
+                                <Tag color={T.primary}>Offer: {course.offerPromo.code}</Tag>
+                            )}
+                        </div>
                         <h1 style={{
                             fontSize: "clamp(40px, 8vw, 72px)",
                             fontWeight: 700, color: T.text, margin: "24px 0 20px",
                             letterSpacing: "-0.035em", lineHeight: 1.1
                         }}>{course.name}</h1>
-                        <p style={{ color: T.muted, fontSize: 20, lineHeight: 1.6, marginBottom: 40, maxWidth: 700, margin: "0 auto 40px" }}>{course.desc}</p>
+                        <div style={{ maxWidth: 720, margin: "0 auto 28px", textAlign: "left" }}>
+                            <h2 style={{ fontSize: 14, fontWeight: 800, letterSpacing: "0.08em", textTransform: "uppercase", color: T.primary, margin: "0 0 12px" }}>
+                                Course description
+                            </h2>
+                            <p style={{ color: T.muted, fontSize: 18, lineHeight: 1.65, margin: 0 }}>{course.desc}</p>
+                        </div>
 
-                        {course.image && (
+                        {heroUrls.length > 0 && !heroExhausted && (
                             <div style={{
-                                margin: "0 auto 28px", maxWidth: 880, borderRadius: 24, overflow: "hidden",
-                                border: `1px solid ${T.cardBorder}`, boxShadow: `0 20px 48px rgba(15, 23, 42, 0.08)`,
+                                position: "relative",
+                                margin: "0 auto 24px", maxWidth: 560, borderRadius: 20, overflow: "hidden",
+                                border: `1px solid ${T.cardBorder}`, boxShadow: `0 12px 32px rgba(15, 23, 42, 0.07)`,
                             }}>
-                                <img
-                                    src={course.image}
-                                    alt=""
-                                    style={{ width: "100%", height: "auto", maxHeight: 420, objectFit: "cover", display: "block" }}
+                                <ResilientImg
+                                    urls={heroUrls}
+                                    alt={`${course.name} — course overview and curriculum highlights at Cramy`}
+                                    onExhausted={() => setHeroExhausted(true)}
+                                    style={{
+                                        width: "100%",
+                                        height: "auto",
+                                        maxHeight: 280,
+                                        aspectRatio: "4 / 3",
+                                        objectFit: "cover",
+                                        objectPosition: "center top",
+                                        display: "block",
+                                    }}
                                 />
+                                <CourseMediaBrandMark variant="hero" />
                             </div>
                         )}
 
                         {course.gallery && course.gallery.length > 0 && (
                             <div style={{
                                 display: "grid",
-                                gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
-                                gap: 14,
-                                maxWidth: 900,
-                                margin: "0 auto 36px",
+                                gridTemplateColumns: "repeat(auto-fit, minmax(120px, 1fr))",
+                                gap: 10,
+                                maxWidth: 560,
+                                margin: "0 auto 28px",
                             }}>
                                 {course.gallery.map((src, i) => (
                                     <div
                                         key={i}
                                         style={{
-                                            borderRadius: 16,
+                                            borderRadius: 12,
                                             overflow: "hidden",
                                             border: `1px solid ${T.cardBorder}`,
                                             aspectRatio: "4/3",
                                             background: T.surface,
+                                            maxHeight: 100,
                                         }}
                                     >
                                         <img
                                             src={src}
                                             alt=""
                                             loading="lazy"
-                                            style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+                                            referrerPolicy="no-referrer"
+                                            style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", maxHeight: 100 }}
                                         />
                                     </div>
                                 ))}
                             </div>
                         )}
 
-                        {/* Pricing & CTA */}
+                        {/* CTA — fee shown only after Enroll (payment step) */}
                         <div style={{
                             display: "flex", flexDirection: "column", alignItems: "center", gap: 28,
                             padding: "44px 40px 40px",
@@ -103,10 +144,9 @@ export default function CourseDetailModal({ course, onClose, onEnroll, enrolled 
                             maxWidth: 520, margin: "0 auto",
                             position: "relative",
                         }}>
-                            <div style={{ textAlign: "center" }}>
-                                <div style={{ fontSize: 12, color: T.muted, textTransform: "uppercase", letterSpacing: "0.2em", fontWeight: 800, marginBottom: 10 }}>Course Fee</div>
-                                <div className="font-heading" style={{ fontSize: "clamp(44px, 8vw, 58px)", fontWeight: 700, color: T.primary, lineHeight: 1, textShadow: `0 2px 40px ${T.primary}33` }}>₹{course.price.toLocaleString()}</div>
-                            </div>
+                            <p style={{ textAlign: "center", color: T.muted, fontSize: 15, lineHeight: 1.65, maxWidth: 400, margin: 0 }}>
+                                Pricing and UPI / QR payment details appear in the next step after you tap <strong>Enroll Now</strong>.
+                            </p>
                             <div style={{
                                 display: "flex", flexWrap: "wrap", gap: 14, width: "100%", justifyContent: "center",
                             }}>
@@ -137,6 +177,9 @@ export default function CourseDetailModal({ course, onClose, onEnroll, enrolled 
 
                 {/* Content Grid */}
                 <div style={{ maxWidth: 1100, margin: "60px auto", padding: "0 40px" }}>
+                    <div style={{ marginBottom: 56 }}>
+                        <CourseJobOutlookChart course={course} />
+                    </div>
                     <div style={{ display: "grid", gridTemplateColumns: "1.2fr 1fr", gap: 80 }}>
                         {/* Curriculum */}
                         <div>
@@ -189,21 +232,24 @@ export default function CourseDetailModal({ course, onClose, onEnroll, enrolled 
                                     Duration: <span style={{ color: T.primary }}>{course.duration}</span>
                                 </div>
                                 <div style={{ fontSize: 16, fontWeight: 700, color: T.text, display: "flex", alignItems: "center", gap: 12 }}>
-                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke={T.primary} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
-                                    Level: <span style={{ color: T.primary }}>{course.level}</span>
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke={T.primary} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                                        <circle cx="12" cy="8" r="6" />
+                                        <path d="M8.21 13.89 7 23l5-3 5 3-1.21-9.12" />
+                                    </svg>
+                                    Certificate: <span style={{ color: T.primary }}>Included on completion</span>
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     {/* FAQ Section */}
-                    {course.faqs && course.faqs.length > 0 && (
+                    {faqs.length > 0 && (
                         <div style={{ marginTop: 100, borderTop: `1px solid ${T.cardBorder}`, paddingTop: 80 }}>
                             <h3 style={{ fontSize: 36, fontWeight: 700, color: T.text, marginBottom: 48, textAlign: "center" }}>
                                 Frequently Asked Questions
                             </h3>
                             <div style={{ display: "grid", gap: 16, maxWidth: 800, margin: "0 auto" }}>
-                                {course.faqs.map((faq, i) => (
+                                {faqs.map((faq, i) => (
                                     <details key={i} style={{
                                         background: T.surface, borderRadius: 20, border: `1px solid ${T.cardBorder}`,
                                         cursor: "pointer", transition: "all 0.3s"

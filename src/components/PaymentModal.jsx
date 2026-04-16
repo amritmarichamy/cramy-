@@ -1,13 +1,33 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import T from "../theme/theme";
 import Btn from "./Btn";
+import Input from "./Input";
 import { UPI_ID } from "../config/contact";
 
+function normalizeCouponCode(s) {
+    return String(s || "").trim().toUpperCase().replace(/\s+/g, "");
+}
+
 export default function PaymentModal({ course, onConfirm, onCancel, onGoToDashboard }) {
-    const amount = course?.price ?? 0;
-    const upiPayload = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent("Cramy")}&am=${amount}&cu=INR`;
+    const basePrice = course?.price ?? 0;
+    const [couponInput, setCouponInput] = useState("");
+    const [couponError, setCouponError] = useState("");
+
+    const { finalAmount, appliedCode, percentOff } = useMemo(() => {
+        const promo = course?.offerPromo;
+        const entered = normalizeCouponCode(couponInput);
+        if (promo?.code && entered && normalizeCouponCode(promo.code) === entered) {
+            const pct = Math.min(90, Math.max(1, Number(promo.percentOff) || 0));
+            const discounted = Math.max(1, Math.round((basePrice * (100 - pct)) / 100));
+            return { finalAmount: discounted, appliedCode: promo.code, percentOff: pct };
+        }
+        return { finalAmount: basePrice, appliedCode: null, percentOff: 0 };
+    }, [course?.offerPromo, couponInput, basePrice]);
+
+    const upiPayload = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent("Cramy")}&am=${finalAmount}&cu=INR`;
     const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(upiPayload)}`;
     const [isSuccess, setIsSuccess] = useState(false);
+    const [confirmedAmount, setConfirmedAmount] = useState(null);
 
     useEffect(() => {
         const html = document.documentElement;
@@ -22,11 +42,24 @@ export default function PaymentModal({ course, onConfirm, onCancel, onGoToDashbo
     }, []);
 
     const handleConfirm = async () => {
-        await onConfirm();
+        if (course?.offerPromo?.code && couponInput.trim() && !appliedCode) {
+            setCouponError("Enter the correct offer code for this course, or clear the field to pay full price.");
+            return;
+        }
+        setCouponError("");
+        setConfirmedAmount(finalAmount);
+        await onConfirm({
+            amount: finalAmount,
+            couponCode: appliedCode || null,
+            baseAmount: basePrice,
+        });
         setIsSuccess(true);
     };
 
+    const rupee = "\u20b9";
+
     if (isSuccess) {
+        const paid = confirmedAmount ?? basePrice;
         return (
             <div className="payment-modal-scrim" role="presentation">
                 <div className="scaleIn payment-modal__panel" style={{
@@ -59,7 +92,7 @@ export default function PaymentModal({ course, onConfirm, onCancel, onGoToDashbo
                         </div>
                         <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 12 }}>
                             <span style={{ fontSize: 12, color: T.muted }}>Amount Paid</span>
-                            <span style={{ fontSize: 12, fontWeight: 700, color: T.primary }}>₹{course.price.toLocaleString()}</span>
+                            <span style={{ fontSize: 12, fontWeight: 700, color: T.primary }}>{rupee}{paid.toLocaleString()}</span>
                         </div>
                         <div style={{ display: "flex", justifyContent: "space-between" }}>
                             <span style={{ fontSize: 12, color: T.muted }}>Status</span>
@@ -82,7 +115,6 @@ export default function PaymentModal({ course, onConfirm, onCancel, onGoToDashbo
                 boxShadow: `0 40px 100px rgba(0,0,0,0.6), 0 0 60px ${T.primary}10`,
                 maxHeight: "min(92vh, 92dvh)",
             }}>
-                {/* Colorful top border */}
                 <div style={{
                     position: "absolute", top: 0, left: 0, right: 0, height: 4,
                     background: T.gradientRainbow, backgroundSize: "200% 100%",
@@ -103,13 +135,42 @@ export default function PaymentModal({ course, onConfirm, onCancel, onGoToDashbo
                     </p>
                 </div>
 
+                {course?.offerPromo?.code && (
+                    <div style={{ marginBottom: 20, textAlign: "left" }}>
+                        <Input
+                            label={`Offer code (${course.offerPromo.percentOff}% off)`}
+                            placeholder={course.offerPromo.code}
+                            value={couponInput}
+                            onChange={(e) => {
+                                setCouponInput(e.target.value);
+                                setCouponError("");
+                            }}
+                        />
+                        {appliedCode && (
+                            <p style={{ fontSize: 13, fontWeight: 700, color: T.success, margin: "8px 0 0" }}>
+                                Applied {appliedCode} — you save {percentOff}% ({rupee}{(basePrice - finalAmount).toLocaleString()})
+                            </p>
+                        )}
+                        {couponError && (
+                            <p style={{ fontSize: 13, color: T.danger, margin: "8px 0 0" }}>{couponError}</p>
+                        )}
+                    </div>
+                )}
+
                 <div style={{
                     background: `${T.bg}80`, borderRadius: 20, padding: 24,
                     border: `1px solid ${T.cardBorder}`, marginBottom: 32,
                     textAlign: "center"
                 }}>
                     <div style={{ fontSize: 12, color: T.muted, textTransform: "uppercase", fontWeight: 800, letterSpacing: 1 }}>Amount to Pay</div>
-                    <div style={{ fontSize: 36, fontWeight: 900, color: T.primary, margin: "8px 0" }}>₹{course.price.toLocaleString()}</div>
+                    <div style={{ fontSize: 36, fontWeight: 900, color: T.primary, margin: "8px 0" }}>
+                        {rupee}{finalAmount.toLocaleString()}
+                        {appliedCode && basePrice !== finalAmount && (
+                            <span style={{ display: "block", fontSize: 14, fontWeight: 600, color: T.muted, textDecoration: "line-through" }}>
+                                {rupee}{basePrice.toLocaleString()}
+                            </span>
+                        )}
+                    </div>
                     <div style={{ fontSize: 12, color: T.muted }}>Scan QR to pay with any UPI App</div>
 
                     <div style={{

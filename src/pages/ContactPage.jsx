@@ -15,7 +15,7 @@ import DEFAULT_COURSES from "../data/courses";
 
 const EXPERIENCE_OPTIONS = [
     { value: "", label: "Select experience" },
-    { value: "fresher", label: "Fresher / student" },
+    { value: "fresher", label: "Fresher / Student" },
     { value: "1-3", label: "1–3 years" },
     { value: "3-5", label: "3–5 years" },
     { value: "5-7", label: "5–7 years" },
@@ -48,6 +48,11 @@ export default function ContactPage() {
         setStatus({ type: null, text: "" });
         if (!name.trim() || !email.trim()) {
             setStatus({ type: "err", text: "Please enter your name and email." });
+            return;
+        }
+        const phoneDigits = phone.replace(/\D/g, "");
+        if (phoneDigits.length < 10) {
+            setStatus({ type: "err", text: "Please enter a valid phone number (at least 10 digits)." });
             return;
         }
         setSending(true);
@@ -112,7 +117,7 @@ export default function ContactPage() {
     };
 
     return (
-        <div style={{ paddingTop: 64, background: T.bg }}>
+        <div style={{ paddingTop: 108, background: T.bg }}>
             <header ref={headerRef} className="responsive-section-lg reveal" style={{
                 background: `radial-gradient(ellipse at 80% 20%, ${T.primary}0D, transparent 50%),
                              radial-gradient(ellipse at 20% 80%, ${T.secondary}0D, transparent 50%), ${T.bg}`,
@@ -219,7 +224,7 @@ export default function ContactPage() {
                                 <Input label="Full name *" placeholder="Your name" value={name} onChange={(e) => setName(e.target.value)} required />
                                 <Input label="Email *" placeholder="you@example.com" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
                             </div>
-                            <Input label="Phone (optional)" placeholder="+91 …" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} />
+                            <Input label="Phone *" placeholder="+91 …" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} required />
 
                             <div className="responsive-contact-form-row">
                                 <div>

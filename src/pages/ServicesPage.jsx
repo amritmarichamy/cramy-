@@ -7,7 +7,7 @@ export default function ServicesPage() {
     const gridRef = useStaggerReveal({ staggerDelay: 140 });
 
     return (
-        <div style={{ paddingTop: 64, background: T.bg }}>
+        <div style={{ paddingTop: 108, background: T.bg }}>
             {/* Header */}
             <header ref={headerRef} className="responsive-section-lg reveal" style={{
                 background: `radial-gradient(ellipse at 80% 20%, ${T.primary}12, transparent 50%),

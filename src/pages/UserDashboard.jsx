@@ -1,17 +1,118 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import T from "../theme/theme";
 import CourseDetailModal from "../components/CourseDetailModal";
 import CourseCard from "../components/CourseCard";
 import Tag from "../components/Tag";
 import Btn from "../components/Btn";
+import Input from "../components/Input";
+import { apiRequest, readApiJson } from "../utils/apiClient";
 
 export default function UserDashboard({ courses, enrolledIds, pendingRequests, user, setPage }) {
     const [selectedCourse, setSelectedCourse] = useState(null);
+    const [notifications, setNotifications] = useState([]);
+    const [tickets, setTickets] = useState([]);
+    const [ticketSubject, setTicketSubject] = useState("");
+    const [ticketMessage, setTicketMessage] = useState("");
+    const [ticketStatus, setTicketStatus] = useState({ type: null, text: "" });
+    const [ticketSending, setTicketSending] = useState(false);
+
     const enrolledCourses = courses.filter(c => enrolledIds.includes(c.id));
     const pendingList = pendingRequests.filter(r => r.userEmail === user?.email && r.status === "pending");
 
+    const loadInbox = async () => {
+        if (!user?.email) return;
+        try {
+            const [nRes, tRes] = await Promise.all([
+                apiRequest(`notifications/${encodeURIComponent(user.email)}`),
+                apiRequest(`tickets?email=${encodeURIComponent(user.email)}`),
+            ]);
+            try {
+                const { data: nData } = await readApiJson(nRes);
+                if (nData.success) setNotifications(nData.notifications || []);
+            } catch (e) {
+                console.error(e);
+            }
+            try {
+                const { data: tData } = await readApiJson(tRes);
+                if (tData.success) setTickets(tData.tickets || []);
+            } catch (e) {
+                console.error(e);
+            }
+        } catch (e) {
+            console.error(e);
+        }
+    };
+
+    useEffect(() => {
+        loadInbox();
+        const id = setInterval(loadInbox, 15000);
+        return () => clearInterval(id);
+    }, [user?.email]);
+
+    const markRead = async (nid) => {
+        if (!user?.email) return;
+        try {
+            await apiRequest("notifications/read", {
+                method: "PATCH",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ email: user.email, id: nid }),
+            });
+            setNotifications((prev) => prev.map((n) => (n.id === nid ? { ...n, read: true } : n)));
+        } catch (e) {
+            console.error(e);
+        }
+    };
+
+    const submitTicket = async (e) => {
+        e.preventDefault();
+        setTicketStatus({ type: null, text: "" });
+        if (!ticketSubject.trim() || !ticketMessage.trim()) {
+            setTicketStatus({ type: "err", text: "Subject and message are required." });
+            return;
+        }
+        setTicketSending(true);
+        try {
+            const res = await apiRequest("tickets", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    userEmail: user.email,
+                    userName: user.name || user.email.split("@")[0],
+                    subject: ticketSubject.trim(),
+                    message: ticketMessage.trim(),
+                }),
+            });
+            const { ok, status, data } = await readApiJson(res);
+            if (!ok || !data.success) {
+                const detail =
+                    status === 502 || status === 503
+                        ? "Backend is not running. In the project folder run: npm run server"
+                        : "";
+                throw new Error(data.message || detail || "Failed to submit ticket.");
+            }
+            setTicketSubject("");
+            setTicketMessage("");
+            setTicketStatus({ type: "ok", text: "Ticket submitted. We'll get back to you soon." });
+            loadInbox();
+        } catch (err) {
+            const m = err?.message || "";
+            const network =
+                m === "Failed to fetch" ||
+                m.includes("NetworkError") ||
+                m.includes("Load failed");
+            setTicketStatus({
+                type: "err",
+                text: network
+                    ? "Cannot reach the API (port 5001). Run: npm run server — then try again."
+                    : m || "Could not submit ticket.",
+            });
+        } finally {
+            setTicketSending(false);
+        }
+    };
+
     return (
-        <div style={{ minHeight: "100vh", background: T.bg, paddingTop: 80 }}>
+        <div style={{ minHeight: "100vh", background: T.bg, paddingTop: 124 }}>
             {/* Header / Stats */}
             <header style={{
                 padding: "60px 40px",
@@ -42,7 +143,102 @@ export default function UserDashboard({ courses, enrolledIds, pendingRequests, u
                 </div>
             </header>
 
-            <main style={{ padding: "60px 40px", maxWidth: 1200, margin: "0 auto" }}>
+            <div style={{ padding: "60px 40px", maxWidth: 1200, margin: "0 auto" }}>
+                <section style={{ marginBottom: 56, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 24 }}>
+                    <div style={{ background: T.surface, borderRadius: 20, border: `1px solid ${T.cardBorder}`, padding: 24 }}>
+                        <h2 style={{ fontSize: 18, fontWeight: 800, color: T.text, margin: "0 0 16px" }}>Notifications</h2>
+                        {notifications.length === 0 ? (
+                            <p style={{ color: T.muted, fontSize: 14, margin: 0 }}>No notifications yet. Sign-in and enrollment updates appear here.</p>
+                        ) : (
+                            <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: 12 }}>
+                                {notifications.slice(0, 8).map((n) => (
+                                    <li
+                                        key={n.id}
+                                        style={{
+                                            padding: 14,
+                                            borderRadius: 12,
+                                            background: n.read ? T.bg : `${T.primary}08`,
+                                            border: `1px solid ${T.cardBorder}`,
+                                        }}
+                                    >
+                                        <div style={{ fontWeight: 800, fontSize: 14, color: T.text }}>{n.title}</div>
+                                        <p style={{ fontSize: 13, color: T.muted, margin: "6px 0 0", lineHeight: 1.5 }}>{n.message}</p>
+                                        {!n.read && (
+                                            <button
+                                                type="button"
+                                                onClick={() => markRead(n.id)}
+                                                style={{
+                                                    marginTop: 10,
+                                                    background: "none",
+                                                    border: "none",
+                                                    color: T.primary,
+                                                    fontWeight: 700,
+                                                    fontSize: 12,
+                                                    cursor: "pointer",
+                                                    padding: 0,
+                                                }}
+                                            >
+                                                Mark as read
+                                            </button>
+                                        )}
+                                    </li>
+                                ))}
+                            </ul>
+                        )}
+                    </div>
+
+                    <div style={{ background: T.surface, borderRadius: 20, border: `1px solid ${T.cardBorder}`, padding: 24 }}>
+                        <h2 style={{ fontSize: 18, fontWeight: 800, color: T.text, margin: "0 0 8px" }}>Raise a support ticket</h2>
+                        <p style={{ fontSize: 13, color: T.muted, margin: "0 0 16px", lineHeight: 1.55 }}>
+                            Log billing, access, or technical issues. You’ll get a dashboard notification when we receive it.
+                        </p>
+                        <form onSubmit={submitTicket} style={{ display: "grid", gap: 12 }}>
+                            <Input label="Subject" value={ticketSubject} onChange={(e) => setTicketSubject(e.target.value)} placeholder="Brief summary" />
+                            <div>
+                                <label style={{ display: "block", fontSize: 13, fontWeight: 600, color: T.muted, marginBottom: 8 }}>Message</label>
+                                <textarea
+                                    value={ticketMessage}
+                                    onChange={(e) => setTicketMessage(e.target.value)}
+                                    rows={4}
+                                    placeholder="Describe the issue…"
+                                    style={{
+                                        width: "100%",
+                                        padding: "12px 14px",
+                                        borderRadius: 12,
+                                        border: `1px solid ${T.cardBorder}`,
+                                        background: T.bg,
+                                        color: T.text,
+                                        fontSize: 14,
+                                        fontFamily: "inherit",
+                                    }}
+                                />
+                            </div>
+                            {ticketStatus.type === "err" && (
+                                <p style={{ color: T.danger, fontSize: 13, margin: 0 }}>{ticketStatus.text}</p>
+                            )}
+                            {ticketStatus.type === "ok" && (
+                                <p style={{ color: T.success, fontSize: 13, margin: 0 }}>{ticketStatus.text}</p>
+                            )}
+                            <Btn type="submit" disabled={ticketSending} size="sm" style={{ justifySelf: "start" }}>
+                                {ticketSending ? "Sending…" : "Submit ticket"}
+                            </Btn>
+                        </form>
+                        {tickets.length > 0 && (
+                            <div style={{ marginTop: 20, paddingTop: 20, borderTop: `1px solid ${T.cardBorder}` }}>
+                                <div style={{ fontSize: 12, fontWeight: 800, color: T.muted, marginBottom: 10 }}>Your recent tickets</div>
+                                <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: 8 }}>
+                                    {tickets.slice(0, 5).map((t) => (
+                                        <li key={t.id} style={{ fontSize: 13, color: T.text }}>
+                                            <strong>{t.subject}</strong>
+                                            <span style={{ color: T.muted }}> — {t.status}</span>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                        )}
+                    </div>
+                </section>
+
                 {/* Enrolled Courses */}
                 <section style={{ marginBottom: 80 }}>
                     <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 40 }}>
@@ -51,14 +247,22 @@ export default function UserDashboard({ courses, enrolledIds, pendingRequests, u
                     </div>
 
                     {enrolledCourses.length > 0 ? (
-                        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))", gap: 30 }}>
+                        <div
+                            style={{
+                                display: "grid",
+                                gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))",
+                                gap: 28,
+                                justifyContent: "center",
+                            }}
+                        >
                             {enrolledCourses.map(course => (
-                                <CourseCard
-                                    key={course.id}
-                                    course={course}
-                                    enrolled={true}
-                                    onView={() => setSelectedCourse(course)}
-                                />
+                                <div key={course.id} style={{ display: "flex", justifyContent: "center" }}>
+                                    <CourseCard
+                                        course={course}
+                                        enrolled={true}
+                                        onView={() => setSelectedCourse(course)}
+                                    />
+                                </div>
                             ))}
                         </div>
                     ) : (
@@ -106,7 +310,7 @@ export default function UserDashboard({ courses, enrolledIds, pendingRequests, u
                         </div>
                     </section>
                 )}
-            </main>
+            </div>
 
             {selectedCourse && (
                 <CourseDetailModal

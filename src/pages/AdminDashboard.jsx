@@ -2,40 +2,31 @@ import { useState, useEffect } from "react";
 import T from "../theme/theme";
 import Tag from "../components/Tag";
 import Btn from "../components/Btn";
-import { API } from "../config/api";
+import { apiRequest, readApiJson } from "../utils/apiClient";
 
 export default function AdminDashboard({ courses, setCourses, pendingRequests, setPendingRequests, users, setEnrolledIds, user, setPage }) {
     const [tab, setTab] = useState("overview");
     const [metrics, setMetrics] = useState({ totalRevenue: 0, totalClients: 0, totalSells: 0, activeUsers: 0 });
     const [editingCourse, setEditingCourse] = useState(null);
     const [isAdding, setIsAdding] = useState(false);
-    const [courseForm, setCourseForm] = useState({ name: "", price: 0, category: "", level: "Beginner" });
-
-    /** Same-origin /api first; in dev fall back to Express on :5001 if proxy is down or unreachable. */
-    const fetchApi = async (tail) => {
-        const url = `${API}/${tail}`;
-        try {
-            const res = await fetch(url);
-            if (res.ok) return res;
-        } catch (_) { /* e.g. dev server without proxy */ }
-        if (import.meta.env.DEV) {
-            return fetch(`http://127.0.0.1:5001${url}`);
-        }
-        return fetch(url);
-    };
+    const [courseForm, setCourseForm] = useState({ name: "", price: 0, category: "", level: "Advanced" });
+    const [tickets, setTickets] = useState([]);
 
     // Auto-fetch metrics and pending requests on mount
     useEffect(() => {
         const loadDashboard = async () => {
             try {
-                const [metricsRes, pendingRes] = await Promise.all([
-                    fetchApi("revenue"),
-                    fetchApi("pending-requests")
+                const [metricsRes, pendingRes, ticketsRes] = await Promise.all([
+                    apiRequest("revenue"),
+                    apiRequest("pending-requests"),
+                    apiRequest("tickets"),
                 ]);
-                const metricsData = await metricsRes.json();
-                const pendingData = await pendingRes.json();
+                const { data: metricsData } = await readApiJson(metricsRes);
+                const { data: pendingData } = await readApiJson(pendingRes);
+                const { data: ticketsData } = await readApiJson(ticketsRes);
                 if (metricsData.success) setMetrics(metricsData.metrics);
                 if (pendingData.success) setPendingRequests(pendingData.requests);
+                if (ticketsData.success) setTickets(ticketsData.tickets || []);
             } catch (e) {
                 console.error("Dashboard load failed:", e);
             }
@@ -45,16 +36,16 @@ export default function AdminDashboard({ courses, setCourses, pendingRequests, s
 
     const fetchMetrics = async () => {
         try {
-            const res = await fetchApi("revenue");
-            const data = await res.json();
+            const res = await apiRequest("revenue");
+            const { data } = await readApiJson(res);
             if (data.success) setMetrics(data.metrics);
         } catch (e) { console.error("Metrics fetch failed:", e); }
     };
 
     const fetchPending = async () => {
         try {
-            const res = await fetchApi("pending-requests");
-            const data = await res.json();
+            const res = await apiRequest("pending-requests");
+            const { data } = await readApiJson(res);
             if (data.success) setPendingRequests(data.requests);
             fetchMetrics();
         } catch (e) { console.error("Refresh failed:", e); }
@@ -62,12 +53,12 @@ export default function AdminDashboard({ courses, setCourses, pendingRequests, s
 
     const handleSaveCourse = async () => {
         try {
-            const res = await fetch(`${API}/courses`, {
+            const res = await apiRequest("courses", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(courseForm),
             });
-            const data = await res.json();
+            const { data } = await readApiJson(res);
             if (data.success) {
                 if (courseForm.id) {
                     setCourses(prev => prev.map(c => c.id === data.course.id ? { ...c, ...data.course } : c));
@@ -76,7 +67,7 @@ export default function AdminDashboard({ courses, setCourses, pendingRequests, s
                 }
                 setEditingCourse(null);
                 setIsAdding(false);
-                setCourseForm({ name: "", price: 0, category: "", level: "Beginner" });
+                setCourseForm({ name: "", price: 0, category: "", level: "Advanced" });
                 alert("Course saved successfully!");
             }
         } catch (e) { console.error("Error saving course:", e); }
@@ -84,12 +75,12 @@ export default function AdminDashboard({ courses, setCourses, pendingRequests, s
 
     const handleApprove = async (req) => {
         try {
-            const res = await fetch(`${API}/approve-request`, {
+            const res = await apiRequest("approve-request", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ requestId: req.id }),
             });
-            const data = await res.json();
+            const { data } = await readApiJson(res);
             if (data.success) {
                 setPendingRequests(prev => prev.map(r => r.id === req.id ? { ...r, status: 'completed' } : r));
                 fetchMetrics(); // Update revenue immediately
@@ -101,12 +92,12 @@ export default function AdminDashboard({ courses, setCourses, pendingRequests, s
     const handleReject = async (req) => {
         if (!confirm("Reject this request?")) return;
         try {
-            const res = await fetch(`${API}/reject-request`, {
+            const res = await apiRequest("reject-request", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ requestId: req.id }),
             });
-            const data = await res.json();
+            const { data } = await readApiJson(res);
             if (data.success) {
                 setPendingRequests(prev => prev.filter(r => r.id !== req.id));
             }
@@ -126,11 +117,11 @@ export default function AdminDashboard({ courses, setCourses, pendingRequests, s
         formData.append("courseId", courseId);
 
         try {
-            const res = await fetch(`${API}/upload-brochure`, {
+            const res = await apiRequest("upload-brochure", {
                 method: "POST",
                 body: formData,
             });
-            const data = await res.json();
+            const { data } = await readApiJson(res);
             if (data.success) {
                 alert("Brochure uploaded successfully!");
                 setCourses(prev => prev.map(c =>
@@ -143,7 +134,7 @@ export default function AdminDashboard({ courses, setCourses, pendingRequests, s
     };
 
     return (
-        <div style={{ minHeight: "100vh", background: T.bg, paddingTop: 80 }}>
+        <div style={{ minHeight: "100vh", background: T.bg, paddingTop: 124 }}>
             <header style={{
                 padding: "60px 40px",
                 background: `radial-gradient(circle at 90% 10%, ${T.primary}12, transparent 50%), ${T.surface}`,
@@ -163,10 +154,10 @@ export default function AdminDashboard({ courses, setCourses, pendingRequests, s
                 </div>
             </header>
 
-            <main style={{ padding: "40px", maxWidth: 1200, margin: "0 auto" }}>
+            <div style={{ padding: "40px", maxWidth: 1200, margin: "0 auto" }}>
                 {/* Tabs */}
                 <div style={{ display: "flex", gap: 32, marginBottom: 40, borderBottom: `1px solid ${T.cardBorder}` }}>
-                    {["overview", "requests", "users", "courses"].map(t => (
+                    {["overview", "requests", "tickets", "users", "courses"].map(t => (
                         <button key={t} onClick={() => setTab(t)} style={{
                             background: "none", border: "none", padding: "12px 4px", fontSize: 15, fontWeight: 700,
                             color: tab === t ? T.primary : T.muted, cursor: "pointer", transition: "all 0.2s",
@@ -195,6 +186,39 @@ export default function AdminDashboard({ courses, setCourses, pendingRequests, s
                             <div className="font-heading" style={{ fontSize: 36, fontWeight: 800, color: T.text }}>{metrics.activeUsers}</div>
                         </div>
                     </div>
+                )}
+
+                {tab === "tickets" && (
+                    <section className="fadeUp">
+                        {tickets.length === 0 ? (
+                            <div style={{ padding: 60, textAlign: "center", color: T.muted }}>No support tickets yet.</div>
+                        ) : (
+                            <div style={{ display: "grid", gap: 12 }}>
+                                {tickets.map((tk) => (
+                                    <div
+                                        key={tk.id}
+                                        style={{
+                                            background: T.surface,
+                                            padding: 20,
+                                            borderRadius: 16,
+                                            border: `1px solid ${T.cardBorder}`,
+                                        }}
+                                    >
+                                        <div style={{ fontWeight: 800, color: T.text }}>{tk.subject}</div>
+                                        <div style={{ fontSize: 13, color: T.muted, marginTop: 6 }}>
+                                            {tk.userName} · {tk.userEmail}
+                                        </div>
+                                        <p style={{ fontSize: 14, color: T.text, marginTop: 12, lineHeight: 1.55, whiteSpace: "pre-wrap" }}>
+                                            {tk.message}
+                                        </p>
+                                        <div style={{ marginTop: 12 }}>
+                                            <Tag color={T.warning}>{tk.status}</Tag>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        )}
+                    </section>
                 )}
 
                 {tab === "requests" && (
@@ -235,7 +259,7 @@ export default function AdminDashboard({ courses, setCourses, pendingRequests, s
                 {tab === "courses" && (
                     <section className="fadeUp">
                         <div style={{ marginBottom: 24, display: "flex", justifyContent: "flex-end" }}>
-                            <Btn onClick={() => { setIsAdding(true); setCourseForm({ name: "", price: 0, category: "", level: "Beginner" }); }} style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                            <Btn onClick={() => { setIsAdding(true); setCourseForm({ name: "", price: 0, category: "", level: "Advanced" }); }} style={{ display: "flex", alignItems: "center", gap: 8 }}>
                                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
                                 New Course
                             </Btn>
@@ -255,7 +279,7 @@ export default function AdminDashboard({ courses, setCourses, pendingRequests, s
                                         <tr key={i} style={{ borderBottom: `1px solid ${T.cardBorder}` }}>
                                             <td style={{ padding: "20px 24px" }}>
                                                 <div style={{ fontWeight: 700, color: T.text }}>{c.name}</div>
-                                                <div style={{ fontSize: 12, color: T.muted }}>{c.category} • {c.level}</div>
+                                                <div style={{ fontSize: 12, color: T.muted }}>{c.category}</div>
                                             </td>
                                             <td style={{ padding: "20px 24px" }}>
                                                 <div style={{ fontWeight: 800, color: T.primary, fontSize: 16 }}>₹{c.price?.toLocaleString()}</div>
@@ -345,13 +369,13 @@ export default function AdminDashboard({ courses, setCourses, pendingRequests, s
                                 </div>
                                 <div style={{ display: "flex", gap: 12, marginTop: 20 }}>
                                     <Btn style={{ flex: 1 }} onClick={handleSaveCourse}>Save Changes</Btn>
-                                    <Btn variant="outline" onClick={() => { setEditingCourse(null); setIsAdding(false); setCourseForm({ name: "", price: 0, category: "", level: "Beginner" }); }}>Cancel</Btn>
+                                    <Btn variant="outline" onClick={() => { setEditingCourse(null); setIsAdding(false); setCourseForm({ name: "", price: 0, category: "", level: "Advanced" }); }}>Cancel</Btn>
                                 </div>
                             </div>
                         </div>
                     </div>
                 )}
-            </main>
+            </div>
         </div>
     );
 }

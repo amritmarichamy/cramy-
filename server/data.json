@@ -219,6 +219,26 @@
       "amount": 7999,
       "timestamp": "2026-03-26T12:41:49.419Z",
       "status": "completed"
+    },
+    {
+      "id": 1774556745837,
+      "userEmail": "amritmarichamy@gmail.com",
+      "userName": "amritmarichamy",
+      "courseId": 5,
+      "courseName": "Data Science",
+      "amount": 8999,
+      "timestamp": "2026-03-26T20:25:45.837Z",
+      "status": "completed"
+    },
+    {
+      "id": 1775674234515,
+      "userEmail": "supportcramy@gmail.com",
+      "userName": "Admin",
+      "courseId": 1,
+      "courseName": "Artificial Intelligence",
+      "amount": 9499,
+      "timestamp": "2026-04-08T18:50:34.515Z",
+      "status": "completed"
     }
   ],
   "enrollments": {
@@ -261,7 +281,11 @@
       1
     ],
     "amritmarichamy@gmail.com": [
-      2
+      2,
+      5
+    ],
+    "supportcramy@gmail.com": [
+      1
     ]
   },
   "users": {
@@ -305,7 +329,7 @@
       "email": "amritmarichamy@gmail.com",
       "role": "user",
       "name": "amritmarichamy",
-      "lastLogin": "2026-03-26T19:15:11.602Z"
+      "lastLogin": "2026-04-16T20:19:23.217Z"
     },
     "supportcramy@gmail.com": {
       "email": "supportcramy@gmail.com",
@@ -346,7 +370,7 @@
       "level": "Advanced",
       "category": "AI & ML",
       "enrolled": 124,
-      "image": "/assets/ai.png",
+      "image": "https://images.unsplash.com/photo-1677442135703-1787eea5ce01?auto=format&w=900&q=85&fit=crop",
       "desc": "A comprehensive course covering the fundamentals of artificial intelligence, from Python programming basics to advanced machine learning, neural networks, and generative AI. This hands-on program equips you with essential skills in data analysis, statistical modeling, supervised and unsupervised learning, NLP, and modern generative AI technologies through practical implementations and real-world projects.",
       "curriculum": [
         "Python (Internals, Do’s and Don’ts), Architecture, Data Structure",
@@ -399,6 +423,7 @@
       "level": "Beginner",
       "category": "Soft Skills",
       "enrolled": 450,
+      "image": "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&w=900&q=85&fit=crop",
       "desc": "Improve your English fluency and professional communication. Master public speaking, professional writing, and everyday conversation.",
       "curriculum": [
         "Grammar Fundamentals",
@@ -503,6 +528,46 @@
       "subject": "Website visit — career enquiry",
       "message": "zvcsadcac",
       "createdAt": "2026-03-26T18:42:31.929Z"
+    },
+    {
+      "id": "enq-1774555956519",
+      "name": "Amrit Marichamy",
+      "email": "amritmarichamy@gmail.com",
+      "phone": "+919360155828",
+      "workExperience": "1-3",
+      "courseInterest": "Python Programming",
+      "subject": "Website visit — career enquiry",
+      "message": "Hiii da",
+      "createdAt": "2026-03-26T20:12:36.519Z"
+    }
+  ],
+  "userNotifications": {
+    "amritmarichamy@gmail.com": [
+      {
+        "id": "n-1776370775216-krqjj5y",
+        "title": "Support ticket received",
+        "message": "We logged your request: “Testkjd”. Our team will respond soon.",
+        "read": false,
+        "createdAt": "2026-04-16T20:19:35.216Z"
+      },
+      {
+        "id": "n-1776370763235-jt6a78y",
+        "title": "Signed in successfully",
+        "message": "Welcome back, amritmarichamy. Track your courses and raise support tickets anytime from your dashboard.",
+        "read": false,
+        "createdAt": "2026-04-16T20:19:23.235Z"
+      }
+    ]
+  },
+  "tickets": [
+    {
+      "id": "t-1776370775185",
+      "userEmail": "amritmarichamy@gmail.com",
+      "userName": "amritmarichamy",
+      "subject": "Testkjd",
+      "message": "kjanljac",
+      "status": "open",
+      "createdAt": "2026-04-16T20:19:35.185Z"
     }
   ]
 }

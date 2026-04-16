@@ -52,6 +52,10 @@ app.post('/api/contact-enquiry', async (req, res) => {
     if (!name || !email) {
         return res.status(400).json({ success: false, message: 'Name and email are required.' });
     }
+    const phoneDigits = phone.replace(/\D/g, '');
+    if (phoneDigits.length < 10) {
+        return res.status(400).json({ success: false, message: 'A valid phone number is required (at least 10 digits).' });
+    }
     const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
     if (!emailOk) {
         return res.status(400).json({ success: false, message: 'Please enter a valid email address.' });
@@ -165,13 +169,24 @@ function loadData() {
                 users: data.users || {},
                 courseBrochures: data.courseBrochures || {},
                 courses: data.courses || [],
-                contactEnquiries: data.contactEnquiries || []
+                contactEnquiries: data.contactEnquiries || [],
+                userNotifications: data.userNotifications || {},
+                tickets: data.tickets || [],
             };
         }
     } catch (e) {
         console.error('Error loading data:', e);
     }
-    return { pendingRequests: [], enrollments: {}, users: {}, courseBrochures: {}, courses: [], contactEnquiries: [] };
+    return {
+        pendingRequests: [],
+        enrollments: {},
+        users: {},
+        courseBrochures: {},
+        courses: [],
+        contactEnquiries: [],
+        userNotifications: {},
+        tickets: [],
+    };
 }
 
 function saveData(data) {
@@ -184,7 +199,61 @@ function saveData(data) {
 
 // Initialize data file if it doesn't exist
 if (!fs.existsSync(DATA_FILE)) {
-    saveData({ pendingRequests: [], enrollments: {}, users: {}, courseBrochures: {}, courses: [], contactEnquiries: [] });
+    saveData({
+        pendingRequests: [],
+        enrollments: {},
+        users: {},
+        courseBrochures: {},
+        courses: [],
+        contactEnquiries: [],
+        userNotifications: {},
+        tickets: [],
+    });
+}
+
+function pushUserNotification(emailKey, { title, message }) {
+    const data = loadData();
+    if (!data.userNotifications) data.userNotifications = {};
+    const key = String(emailKey || '').trim().toLowerCase();
+    if (!key) return;
+    if (!data.userNotifications[key]) data.userNotifications[key] = [];
+    const entry = {
+        id: `n-${Date.now()}-${Math.random().toString(36).slice(2, 9)}`,
+        title: String(title || '').slice(0, 200),
+        message: String(message || '').slice(0, 2000),
+        read: false,
+        createdAt: new Date().toISOString(),
+    };
+    data.userNotifications[key].unshift(entry);
+    saveData(data);
+    return entry;
+}
+
+async function sendLoginNotificationEmail(toEmail, displayName) {
+    const auth = gmailAuth();
+    if (!auth || !transporter) {
+        console.warn('login-notify email: Gmail not configured');
+        return false;
+    }
+    const html = `
+      <div style="font-family: system-ui, sans-serif; max-width: 520px; line-height: 1.55;">
+        <h2 style="color: #0d9488;">You're signed in to Cramy</h2>
+        <p>Hi ${escapeHtmlContact(displayName || 'there')},</p>
+        <p>This confirms a successful login to your Cramy learner account. If this wasn't you, please reset access by contacting support.</p>
+        <p style="font-size: 13px; color: #64748b;">You’ll also see this update in your dashboard notifications.</p>
+      </div>`;
+    try {
+        await transporter.sendMail({
+            from: `"Cramy" <${auth.user}>`,
+            to: toEmail,
+            subject: 'Cramy — Sign-in notification',
+            html,
+        });
+        return true;
+    } catch (err) {
+        console.error('login-notify email error:', err);
+        return false;
+    }
 }
 
 // ─── Email Transporter (Gmail + app password) ────────────────
@@ -380,7 +449,86 @@ app.post('/api/users', (req, res) => {
     const user = { email, role, name, lastLogin: new Date().toISOString() };
     data.users[email] = user;
     saveData(data);
+
+    setImmediate(() => {
+        try {
+            pushUserNotification(email, {
+                title: 'Signed in successfully',
+                message: `Welcome back, ${name}. Track your courses and raise support tickets anytime from your dashboard.`,
+            });
+            sendLoginNotificationEmail(email, name).catch(() => {});
+        } catch (e) {
+            console.error('post-login notify:', e);
+        }
+    });
+
     res.json({ success: true, user: { email, role, name } });
+});
+
+app.get('/api/notifications/:email', (req, res) => {
+    const data = loadData();
+    const key = String(req.params.email || '').trim().toLowerCase();
+    const list = (data.userNotifications && data.userNotifications[key]) || [];
+    res.json({ success: true, notifications: list });
+});
+
+app.patch('/api/notifications/read', (req, res) => {
+    const { email, id } = req.body || {};
+    const key = String(email || '').trim().toLowerCase();
+    if (!key || !id) {
+        return res.status(400).json({ success: false, message: 'email and id required' });
+    }
+    const data = loadData();
+    const list = (data.userNotifications && data.userNotifications[key]) || [];
+    const n = list.find((x) => x.id === id);
+    if (n) n.read = true;
+    saveData(data);
+    res.json({ success: true });
+});
+
+app.post('/api/tickets', (req, res) => {
+    const raw = req.body || {};
+    const userEmail = String(raw.userEmail || '').trim().toLowerCase();
+    const userName = String(raw.userName || '').trim();
+    const subject = String(raw.subject || '').trim();
+    const message = String(raw.message || '').trim();
+    if (!userEmail || !subject || !message) {
+        return res.status(400).json({ success: false, message: 'Email, subject, and message are required.' });
+    }
+    const data = loadData();
+    if (!data.tickets) data.tickets = [];
+    const ticket = {
+        id: `t-${Date.now()}`,
+        userEmail,
+        userName: userName || userEmail.split('@')[0],
+        subject: subject.slice(0, 200),
+        message: message.slice(0, 8000),
+        status: 'open',
+        createdAt: new Date().toISOString(),
+    };
+    data.tickets.push(ticket);
+    saveData(data);
+
+    try {
+        pushUserNotification(userEmail, {
+            title: 'Support ticket received',
+            message: `We logged your request: “${subject.slice(0, 80)}${subject.length > 80 ? '…' : ''}”. Our team will respond soon.`,
+        });
+    } catch (e) {
+        console.error('ticket notify:', e);
+    }
+
+    res.json({ success: true, ticket });
+});
+
+app.get('/api/tickets', (req, res) => {
+    const data = loadData();
+    const email = String(req.query.email || '').trim().toLowerCase();
+    let list = data.tickets || [];
+    if (email) {
+        list = list.filter((t) => t.userEmail === email);
+    }
+    res.json({ success: true, tickets: list.slice().reverse() });
 });
 
 // ─── Course Brochures ────────────────────────────────────────
@@ -471,6 +619,20 @@ app.use((req, res, next) => {
     });
 });
 
+// Unhandled /api (e.g. old Node still on :5001 without newer routes) — always JSON, never SPA HTML
+app.use((req, res) => {
+    const base = (req.originalUrl || "").split("?")[0] || req.path || "";
+    if (base.startsWith("/api")) {
+        return res.status(404).json({
+            success: false,
+            message:
+                `No API route for ${req.method} ${base}. Close every old "Cramy Backend" terminal, ` +
+                `then run npm run server again from this project folder.`,
+        });
+    }
+    res.status(404).type("text").send("Not found");
+});
+
 // Export the app for Vercel serverless functions
 export default app;
 
@@ -481,6 +643,7 @@ const PORT = Number(process.env.PORT) || 5001;
 if (process.env.VERCEL !== '1') {
     app.listen(PORT, '0.0.0.0', () => {
         console.log(`Cramy API listening on port ${PORT} — open http://localhost:${PORT} (not 0.0.0.0)`);
+        console.log(`  Ticket API: GET/POST http://127.0.0.1:${PORT}/api/tickets`);
         console.log(`  Frontend dev: run "npm run dev" and use the URL Vite prints (usually http://localhost:3003).`);
     });
 }

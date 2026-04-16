@@ -2,6 +2,7 @@ import { useState } from "react";
 import T from "../theme/theme";
 import Btn from "../components/Btn";
 import Input from "../components/Input";
+import Logo from "../components/Logo";
 
 import { API } from "../config/api";
 
@@ -75,13 +76,17 @@ export default function LoginPage({ setPage, setUser }) {
                          linear-gradient(180deg, #F8FAFC 0%, ${T.bg} 45%)`,
             padding: "24px", position: "relative", overflow: "hidden",
         }}>
+            <div style={{ position: "fixed", top: 24, left: 24, zIndex: 10 }}>
+                <Logo size="sm" onClick={() => setPage("home")} />
+            </div>
             <div className="hero-orb hero-orb-1" style={{ opacity: 0.85 }} aria-hidden />
             <div className="hero-orb hero-orb-2" style={{ opacity: 0.75 }} aria-hidden />
             <div className="rainbow-line" style={{ position: "absolute", top: 0, left: 0, right: 0, height: 3, opacity: 0.85 }} />
             <div className="fadeUp glass-card-premium" style={{
                 width: "100%", maxWidth: 460,
                 borderRadius: 28, padding: "44px 40px 40px",
-                boxShadow: `0 32px 64px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(255,255,255,0.8) inset`,
+                boxShadow: `0 32px 64px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(255,255,255,0.8) inset, 0 0 0 2px ${T.cardBorder}`,
+                border: `2px solid ${T.cardBorder}`,
                 position: "relative", overflow: "hidden",
             }}>
                 <div style={{

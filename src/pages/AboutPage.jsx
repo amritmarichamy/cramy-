@@ -10,7 +10,7 @@ export default function AboutPage() {
     const timelineRef = useStaggerReveal({ staggerDelay: 200 });
 
     return (
-        <div style={{ paddingTop: 64, background: T.bg }}>
+        <div style={{ paddingTop: 108, background: T.bg }}>
             {/* Story Section */}
             <section className="responsive-section-lg" style={{
                 background: `radial-gradient(ellipse at 80% 20%, ${T.secondary}0D, transparent 50%),
@@ -88,7 +88,7 @@ export default function AboutPage() {
                     {/* Timeline line */}
                     <div style={{ position: "absolute", left: 15, top: 0, bottom: 0, width: 2, background: `linear-gradient(to bottom, ${T.primary}, ${T.secondary})`, borderRadius: 2 }} />
                     {[
-                        { year: "2023", title: "The Spark", text: "Cramy was founded with a vision to make quality tech education accessible to every ambitious learner in India." },
+                        { year: "2024", title: "The Spark", text: "Cramy was founded with a vision to make quality tech education accessible to every ambitious learner in India." },
                         { year: "2024", title: "1,000 Learners", text: "Reached our first milestone of 1,000 enrolled students with a 95% course completion rate and growing community." },
                         { year: "2025", title: "Industry Partnerships", text: "Partnered with 50+ companies for direct campus placements and real-world project collaborations for our students." },
                         { year: "2026", title: "10,000+ Strong", text: "Crossed 10,000 learners with a 98% placement success rate and expanded to 22+ premium courses across multiple domains." },

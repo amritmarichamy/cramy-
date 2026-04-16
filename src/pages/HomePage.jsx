@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import T from "../theme/theme";
 import Btn from "../components/Btn";
 import Tag from "../components/Tag";
@@ -9,6 +9,10 @@ import TechDomainStrip from "../components/TechDomainStrip";
 import HomeComparison from "../components/HomeComparison";
 import ProgramTimeline from "../components/ProgramTimeline";
 import HeroHeadline from "../components/HeroHeadline";
+import HomeTrendingCourses from "../components/home/HomeTrendingCourses";
+import HomeRecentCarousel from "../components/home/HomeRecentCarousel";
+import HomeHeroCarousel from "../components/home/HomeHeroCarousel";
+import CourseDetailModal from "../components/CourseDetailModal";
 import useScrollReveal, { useStaggerReveal } from "../hooks/useScrollReveal";
 
 const TESTIMONIALS = [
@@ -52,7 +56,8 @@ function DiscoveryIcon({ name }) {
     );
 }
 
-export default function HomePage({ setPage }) {
+export default function HomePage({ setPage, courses = [], enrolledIds = [], onEnroll }) {
+    const [selectedCourse, setSelectedCourse] = useState(null);
     const heroRef = useScrollReveal({ threshold: 0.05 });
     const statsRef = useStaggerReveal({ staggerDelay: 100 });
     const discoveryRef = useStaggerReveal({ staggerDelay: 120 });
@@ -132,7 +137,20 @@ export default function HomePage({ setPage }) {
 
             <PartnerMarquee />
 
+            <HomeHeroCarousel setPage={setPage} />
+
             <TechDomainStrip />
+
+            <HomeTrendingCourses
+                courses={courses}
+                setPage={setPage}
+                onViewCourse={(c) => setSelectedCourse(c)}
+            />
+
+            <HomeRecentCarousel
+                courses={courses}
+                onViewCourse={(c) => setSelectedCourse(c)}
+            />
 
             {/* ─── Quick Stats Section ─────────────────────────────── */}
             <section className="responsive-section home-stats-section" style={{ maxWidth: 1100, margin: "0 auto" }}>
@@ -194,18 +212,20 @@ export default function HomePage({ setPage }) {
                 </div>
             </section>
             {/* ─── Why Cramy Section ───────────────────────────────── */}
-            <section className="responsive-section-lg section-why" style={{ textAlign: "center", position: "relative", overflow: "hidden" }}>
+            <section className="responsive-section-lg section-why section-why--aligned" style={{ position: "relative", overflow: "hidden" }}>
                 <div className="section-why__mesh" aria-hidden />
                 <div className="section-why__content">
-                    <Tag color={T.primary} className="tag--shimmer">Premium Advantage</Tag>
-                    <h2 className="section-title">
-                        Why learn with <span className="gradient-text">Cramy</span>?
-                    </h2>
-                    <p className="section-sub" style={{ marginBottom: 48 }}>
-                        We don't just teach — we build careers. Our holistic approach covers hands-on learning, mentorship, and real-world job placement.
-                    </p>
+                    <div className="section-why__intro">
+                        <Tag color={T.primary} className="tag--shimmer">Premium Advantage</Tag>
+                        <h2 className="section-title">
+                            Why learn with <span className="gradient-text">Cramy</span>?
+                        </h2>
+                        <p className="section-sub" style={{ marginBottom: 48 }}>
+                            We don't just teach — we build careers. Our holistic approach covers hands-on learning, mentorship, and real-world job placement.
+                        </p>
+                    </div>
 
-                    <div ref={whyRef} className="responsive-grid-3" style={{ maxWidth: 1100, margin: "0 auto" }}>
+                    <div ref={whyRef} className="responsive-grid-3 section-why__grid" style={{ maxWidth: 1100, margin: "0 auto" }}>
                         {[
                             { title: "Personal Mentorship", icon: <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>, desc: "No generic advice. Industry veterans analyze your progress and craft a personalized growth strategy for your career." },
                             { title: "Live Curriculum", icon: <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"></path><path d="M1.42 9a16 16 0 0 1 21.16 0"></path><ellipse cx="12" cy="12" rx="2" ry="6"></ellipse></svg>, desc: "Our course material is updated weekly to align with the latest industry standards and emerging technologies." },
@@ -360,6 +380,18 @@ export default function HomePage({ setPage }) {
 
             {/* FAQ Section */}
             <GeneralFAQ />
+
+            {selectedCourse && (
+                <CourseDetailModal
+                    course={selectedCourse}
+                    onClose={() => setSelectedCourse(null)}
+                    onEnroll={(id) => {
+                        setSelectedCourse(null);
+                        onEnroll && onEnroll(id);
+                    }}
+                    enrolled={enrolledIds?.includes(selectedCourse.id)}
+                />
+            )}
         </div>
     );
 }

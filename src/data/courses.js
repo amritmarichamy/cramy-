@@ -1,7 +1,12 @@
+import { unsplashImage as U } from "../utils/unsplashImage";
+
 const DEFAULT_COURSES = [
     {
         id: 1, name: "Artificial Intelligence", price: 9499, duration: "4 Months", level: "Advanced", category: "AI & ML", enrolled: 124,
-        image: "/assets/ai.png",
+        featured: true,
+        offerPromo: { code: "CRAMY10", percentOff: 10 },
+        track: "Artificial Intelligence",
+        image: U("photo-1677442135703-1787eea5ce01"),
         desc: "A comprehensive course covering the fundamentals of artificial intelligence, from Python programming basics to advanced machine learning, neural networks, and generative AI. This hands-on program equips you with essential skills in data analysis, statistical modeling, supervised and unsupervised learning, NLP, and modern generative AI technologies through practical implementations and real-world projects.",
         curriculum: [
             "Python (Internals, Do’s and Don’ts), Architecture, Data Structure",
@@ -32,8 +37,8 @@ const DEFAULT_COURSES = [
         brochureUrl: "/brochures/ai_brochure.pdf"
     },
     {
-        id: 2, name: "AutoCAD", price: 7999, duration: "6 Weeks", level: "Beginner", category: "Design", enrolled: 108,
-        image: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=600&h=400&fit=crop&auto=format",
+        id: 2, name: "AutoCAD", price: 7999, duration: "6 Weeks", level: "Advanced", category: "Design", enrolled: 108,
+        image: U("photo-1503387762-592deb58ef4e"),
         desc: "Create precise technical design drawings. Master architectural and mechanical blueprints. Learn industry standard drafting tools.",
         curriculum: ["AutoCAD Interface & Navigation", "2D Drawing Tools & Geometry", "Layers, Colors & Linetypes", "Annotation & Dimensioning", "Blocks & XRefs", "Introduction to 3D Modeling"],
         benefits: ["Master technical drafting", "Industry-recognized skills", "Design complex blueprints", "Enhance design precision"],
@@ -43,8 +48,11 @@ const DEFAULT_COURSES = [
         ]
     },
     {
-        id: 3, name: "Cloud Computing", price: 8499, duration: "2 Months", level: "Beginner", category: "Cloud", enrolled: 156,
-        image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=600&h=400&fit=crop&auto=format",
+        id: 3, name: "Cloud Computing", price: 8499, duration: "2 Months", level: "Advanced", category: "Cloud", enrolled: 156,
+        featured: true,
+        offerPromo: { code: "CLOUD15", percentOff: 15 },
+        track: "Cloud & DevOps",
+        image: U("photo-1451187580459-43490279c0fa"),
         desc: "Deploy scalable applications on cloud. Master Docker and Kubernetes containers. Design secure automated cloud infrastructure.",
         curriculum: ["Introduction to Cloud Architecture", "AWS & Azure Fundamentals", "Virtual Machines & Networking", "Containerization with Docker", "Kubernetes Orchestration", "Cloud Security Best Practices"],
         benefits: ["Build scalable infrastructure", "Work with top cloud providers", "Master modern DevOps tools", "High-growth career path"],
@@ -54,8 +62,10 @@ const DEFAULT_COURSES = [
         ]
     },
     {
-        id: 4, name: "Cyber Security", price: 8999, duration: "2 Months", level: "Intermediate", category: "Security", enrolled: 87,
-        image: "/assets/cyber.png",
+        id: 4, name: "Cyber Security", price: 8999, duration: "2 Months", level: "Advanced", category: "Security", enrolled: 87,
+        featured: true,
+        track: "Security Operations",
+        image: U("photo-1563013544-824ae1b704d3"),
         desc: "Protect networks from cyber threats. Master ethical hacking penetration testing. Implement security protocols and encryption.",
         curriculum: ["Network Security Fundamentals", "Threat Intelligence & Analysis", "Ethical Hacking & Pentesting", "Cryptography & Data Privacy", "Incident Response & Recovery", "Compliance & Cyber Law"],
         benefits: ["Secure digital enterprise", "Prevent cyber attacks", "Understand hacker mindset", "Highly valued security expertise"],
@@ -65,8 +75,11 @@ const DEFAULT_COURSES = [
         ]
     },
     {
-        id: 5, name: "Data Science", price: 8999, duration: "3 Months", level: "Intermediate", category: "Data", enrolled: 211,
-        image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop&auto=format",
+        id: 5, name: "Data Science", price: 8999, duration: "3 Months", level: "Advanced", category: "Data", enrolled: 211,
+        featured: true,
+        offerPromo: { code: "DATA10", percentOff: 10 },
+        track: "Data Science",
+        image: U("photo-1551288049-bebda4e38f71"),
         desc: "Analyze datasets using Python R. Build predictive models with statistics. Create interactive dashboards and visualizations.",
         curriculum: ["Data Analysis with Pandas", "Statistical Modeling Techniques", "Machine Learning Algorithms", "Data Visualization with Seaborn", "Big Data Processing", "Real-world Data Projects"],
         benefits: ["Extract insights from data", "Make data-driven decisions", "Master Python for data", "Expertise in predictive modeling"],
@@ -76,8 +89,9 @@ const DEFAULT_COURSES = [
         ]
     },
     {
-        id: 6, name: "Digital Marketing", price: 7499, duration: "6 Weeks", level: "Beginner", category: "Marketing", enrolled: 267,
-        image: "https://images.unsplash.com/photo-1533750516457-a7f992034fec?w=600&h=400&fit=crop&auto=format",
+        id: 6, name: "Digital Marketing", price: 7499, duration: "6 Weeks", level: "Advanced", category: "Marketing", enrolled: 267,
+        track: "Digital Marketing",
+        image: U("photo-1533750516457-a7f992034fec"),
         desc: "Master SEO and social media. Create compelling content marketing campaigns. Analyze metrics and optimize ROI.",
         curriculum: ["SEO Strategy & Optimization", "Social Media Management", "Email Marketing Campaigns", "Google Analytics & Insights", "PPC & Paid Advertising", "Content Creation Guide"],
         benefits: ["Grow online presence", "Drive targeted traffic", "Analyze campaign performance", "Master digital ads"],
@@ -87,8 +101,8 @@ const DEFAULT_COURSES = [
         ]
     },
     {
-        id: 7, name: "Embedded System", price: 8999, duration: "3 Months", level: "Intermediate", category: "Hardware", enrolled: 72,
-        image: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&h=400&fit=crop&auto=format",
+        id: 7, name: "Embedded System", price: 8999, duration: "3 Months", level: "Advanced", category: "Hardware", enrolled: 72,
+        image: U("photo-1518770660439-4636190af475"),
         desc: "Design microcontroller based real systems. Program Arduino and Raspberry Pi. Master hardware software system integration.",
         curriculum: ["Microcontroller Architecture", "Embedded C Programming", "Peripheral Interfacing", "Real-Time OS (RTOS)", "PCB Design Fundamentals", "IoT Enabled Systems"],
         benefits: ["Design smart hardware", "Master low-level programming", "Build real-world gadgets", "Hands-on electronics skills"],
@@ -98,8 +112,9 @@ const DEFAULT_COURSES = [
         ]
     },
     {
-        id: 8, name: "Finance", price: 6999, duration: "6 Weeks", level: "Beginner", category: "Business", enrolled: 192,
-        image: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=600&h=400&fit=crop&auto=format",
+        id: 8, name: "Finance", price: 6999, duration: "6 Weeks", level: "Advanced", category: "Business", enrolled: 192,
+        track: "Finance",
+        image: U("photo-1611974789855-9c2a0a7236a3"),
         desc: "Master financial analysis and valuation. Learn investment and portfolio management. Understand markets and risk management.",
         curriculum: ["Financial Statement Analysis", "Equity Valuation Methods", "Portfolio Management", "Risk Assessment & Mitigation", "Corporate Finance Basics", "Investment Banking Overview"],
         benefits: ["Expert financial planning", "Manage personal wealth", "Understand global markets", "Sharp analytical skills"],
@@ -110,7 +125,10 @@ const DEFAULT_COURSES = [
     },
     {
         id: 9, name: "Full Stack Web Development", price: 9999, duration: "5 Months", level: "Advanced", category: "Web", enrolled: 176,
-        image: "/assets/web_dev.png",
+        featured: true,
+        offerPromo: { code: "FULLSTACK12", percentOff: 12 },
+        track: "Full-Stack Engineering",
+        image: U("photo-1498050108023-c5249f4df085"),
         desc: "Build applications using React Node. Master frontend and backend development. Deploy full featured web applications.",
         curriculum: ["Modern Javascript (ES6+)", "Frontend with React & Redux", "Backend with Node & Express", "Database (MongoDB/SQL)", "RESTful API Design", "CI/CD & Deployment"],
         benefits: ["Build end-to-end apps", "Master popular frameworks", "Become a versatile coder", "High demand in startups"],
@@ -120,8 +138,9 @@ const DEFAULT_COURSES = [
         ]
     },
     {
-        id: 10, name: "Human Resource Management", price: 7499, duration: "6 Weeks", level: "Beginner", category: "Business", enrolled: 134,
-        image: "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=600&h=400&fit=crop&auto=format",
+        id: 10, name: "Human Resource Management", price: 7499, duration: "6 Weeks", level: "Advanced", category: "Business", enrolled: 134,
+        track: "Human Resources",
+        image: U("photo-1522071820081-009f0129c71c"),
         desc: "Master talent acquisition retention strategies. Learn performance and organizational development. Develop leadership and communication skills.",
         curriculum: ["Talent Acquisition & Sourcing", "Employee Relations & Law", "Performance Management", "Compensation & Benefits", "Training & Development", "HR Analytics"],
         benefits: ["Manage organizational talent", "Expert in workplace laws", "Improve employee morale", "Lead people strategies"],
@@ -131,8 +150,8 @@ const DEFAULT_COURSES = [
         ]
     },
     {
-        id: 11, name: "Hybrid Electric Vehicle", price: 8499, duration: "2 Months", level: "Intermediate", category: "Engineering", enrolled: 63,
-        image: "https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=600&h=400&fit=crop&auto=format",
+        id: 11, name: "Hybrid Electric Vehicle", price: 8499, duration: "2 Months", level: "Advanced", category: "Engineering", enrolled: 63,
+        image: U("photo-1593941707882-a5bba14938c7"),
         desc: "Understand hybrid powertrain motor technologies. Master battery management energy systems. Learn sustainable transportation system design.",
         curriculum: ["EV/HEV Architecture", "Battery Tech & BMS", "Electric Motors & Drives", "Power Electronics", "Vehicle Dynamics & Control", "Energy Management"],
         benefits: ["Future of automotive tech", "Sustainable energy expert", "Modern engineering skills", "Contribute to green tech"],
@@ -142,8 +161,8 @@ const DEFAULT_COURSES = [
         ]
     },
     {
-        id: 12, name: "Internet of Things", price: 8999, duration: "3 Months", level: "Intermediate", category: "Hardware", enrolled: 91,
-        image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&h=400&fit=crop&auto=format",
+        id: 12, name: "Internet of Things", price: 8999, duration: "3 Months", level: "Advanced", category: "Hardware", enrolled: 91,
+        image: U("photo-1511707171634-5f897ff02aa9"),
         desc: "Connect smart devices using sensors. Build IoT solutions cloud integration. Design automated smart home systems.",
         curriculum: ["IoT Protocols (MQTT/CoAP)", "Sensor Networks & Nodes", "Edge Computing Basics", "IoT Cloud Connectivity", "Mobile App for IoT", "Security in IoT"],
         benefits: ["Create smart systems", "Interconnect devices", "Master future connectivity", "Automate complex tasks"],
@@ -153,8 +172,8 @@ const DEFAULT_COURSES = [
         ]
     },
     {
-        id: 13, name: "Java Programming", price: 7499, duration: "2 Months", level: "Beginner", category: "Programming", enrolled: 143,
-        image: "https://images.unsplash.com/photo-1607798748738-b15c40d33d57?w=600&h=400&fit=crop&auto=format",
+        id: 13, name: "Java Programming", price: 7499, duration: "2 Months", level: "Advanced", category: "Programming", enrolled: 143,
+        image: U("photo-1555066931-4365d14bab8c"),
         desc: "Master object oriented design patterns. Build enterprise applications using frameworks. Develop Android and backend systems.",
         curriculum: ["Java Syntax & Core Pillars", "Object Oriented Design", "Exception Handling & Collections", "Multithreading & Concurrency", "Spring Boot Framework", "Unit Testing with JUnit"],
         benefits: ["Build enterprise software", "Foundational coding logic", "Entry to Android dev", "Robust backend skills"],
@@ -164,8 +183,10 @@ const DEFAULT_COURSES = [
         ]
     },
     {
-        id: 14, name: "Machine Learning", price: 8499, duration: "3 Months", level: "Intermediate", category: "AI & ML", enrolled: 124,
-        image: "https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=600&h=400&fit=crop&auto=format",
+        id: 14, name: "Machine Learning", price: 8499, duration: "3 Months", level: "Advanced", category: "AI & ML", enrolled: 124,
+        featured: true,
+        track: "Machine Learning",
+        image: U("photo-1555949963-aa79dcee981c"),
         desc: "Implement supervised unsupervised learning algorithms. Build predictive models using techniques. Master feature engineering model optimization.",
         curriculum: ["Regression & Classification", "Clustering & Data Groups", "Feature Selection Methods", "Model Evaluation Metrics", "Deep Learning Basics", "Deploying ML Models"],
         benefits: ["Predict future trends", "Analyze complex patterns", "Master data algorithms", "Leading AI expertise"],
@@ -176,7 +197,7 @@ const DEFAULT_COURSES = [
     },
     {
         id: 15, name: "Nano Technology", price: 8999, duration: "3 Months", level: "Advanced", category: "Science", enrolled: 45,
-        image: "https://images.unsplash.com/photo-1628595351029-c2bf17511435?w=600&h=400&fit=crop&auto=format",
+        image: U("photo-1628595351029-c2bf17511435"),
         desc: "Explore nanoscale materials physical properties. Learn nanofabrication and characterization methods. Understand applications in medicine electronics.",
         curriculum: ["Material Science at Nano", "Fabrication Techniques", "Characterization Devices", "Nano-Electronics & Sensors", "Biomedical Applications", "Future Nano Scenarios"],
         benefits: ["Cutting-edge science", "High-tech manufacturing", "Innovative research skills", "Expertise in future tech"],
@@ -186,8 +207,10 @@ const DEFAULT_COURSES = [
         ]
     },
     {
-        id: 16, name: "Psychology", price: 6999, duration: "6 Weeks", level: "Beginner", category: "Social", enrolled: 156,
-        image: "https://images.unsplash.com/photo-1559757175-5700dde675bc?w=600&h=400&fit=crop&auto=format",
+        id: 16, name: "Psychology", price: 6999, duration: "6 Weeks", level: "Advanced", category: "Social", enrolled: 156,
+        sector: "Healthcare",
+        track: "Behavioural & wellbeing sciences",
+        image: U("photo-1559757175-5700dde675bc"),
         desc: "Understand human behavior cognitive processes. Learn psychological theories research methodologies. Develop counseling and assessment techniques.",
         curriculum: ["Cognitive & Mind Studies", "Behavioral Theories", "Developmental Psychology", "Research Methods", "Mental Health Awareness", "Practical Counseling"],
         benefits: ["Understand people better", "Improve communication", "Mental health foundations", "Better leadership skills"],
@@ -197,8 +220,8 @@ const DEFAULT_COURSES = [
         ]
     },
     {
-        id: 17, name: "Python Programming", price: 6999, duration: "6 Weeks", level: "Beginner", category: "Programming", enrolled: 342,
-        image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=600&h=400&fit=crop&auto=format",
+        id: 17, name: "Python Programming", price: 6999, duration: "6 Weeks", level: "Advanced", category: "Programming", enrolled: 342,
+        image: U("photo-1526374965328-7f61d4dc18c5"),
         desc: "Master Python fundamentals advanced concepts. Build automation scripts analysis tools. Develop applications using Django Flask.",
         curriculum: ["Standard Python Syntax", "Data Structures & Loops", "Scripting & Automation", "Modules & Libraries", "Django Web Framework", "Flask API Basics"],
         benefits: ["Easiest entry to code", "Automate boring tasks", "High market demand", "Power your AI/Data projects"],
@@ -208,8 +231,9 @@ const DEFAULT_COURSES = [
         ]
     },
     {
-        id: 18, name: "Stock Marketing", price: 7999, duration: "6 Weeks", level: "Beginner", category: "Business", enrolled: 217,
-        image: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=600&h=400&fit=crop&auto=format&sat=-100",
+        id: 18, name: "Stock Marketing", price: 7999, duration: "6 Weeks", level: "Advanced", category: "Business", enrolled: 217,
+        track: "Markets & Trading",
+        image: U("photo-1642790106117-e829e14a795f"),
         desc: "Master technical analysis chart patterns. Learn fundamental analysis valuation methods. Develop trading strategies risk management.",
         curriculum: ["Technical Chart Reading", "Fundamental Analysis", "Option Trading Basics", "Portfolio Selection", "Risk Management Rules", "Live Market Training"],
         benefits: ["Expert money management", "Smart investing skills", "Market analysis expertise", "Manage risks effectively"],
@@ -219,8 +243,8 @@ const DEFAULT_COURSES = [
         ]
     },
     {
-        id: 19, name: "UI/UX & Graphic Design", price: 8499, duration: "2 Months", level: "Beginner", category: "Design", enrolled: 189,
-        image: "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=600&h=400&fit=crop&auto=format",
+        id: 19, name: "UI/UX & Graphic Design", price: 8499, duration: "2 Months", level: "Advanced", category: "Design", enrolled: 189,
+        image: U("photo-1561070791-2526d30994b5"),
         desc: "Master user interface design principles. Create visuals using Adobe Suite. Design intuitive interfaces conduct research.",
         curriculum: ["Design Foundations", "Figma & Adobe Tools", "Prototyping Interaction", "User Research Methods", "Graphic Design Basics", "Portfolio Projects"],
         benefits: ["Create beautiful apps", "User-centric design skills", "Professional portfolio", "High creative demand"],
@@ -231,7 +255,7 @@ const DEFAULT_COURSES = [
     },
     {
         id: 20, name: "Very Large Scale Integration (VLSI)", price: 8499, duration: "3 Months", level: "Advanced", category: "Hardware", enrolled: 58,
-        image: "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=600&h=400&fit=crop&auto=format",
+        image: U("photo-1635070041078-e363dbe005cb"),
         desc: "Design integrated circuits semiconductor technology. Master digital analog circuit design. Learn chip fabrication layout rules.",
         curriculum: ["Digital Logic Design", "CMOS Technology", "VLSI Design Flow", "Verification & Testing", "Analog Circuit Design", "Chip Fabrication Basics"],
         benefits: ["Master chip electronics", "Future of hardware tech", "Precision design skills", "High-tier engineering"],
@@ -241,8 +265,10 @@ const DEFAULT_COURSES = [
         ]
     },
     {
-        id: 21, name: "Web Development", price: 8499, duration: "2 Months", level: "Beginner", category: "Web", enrolled: 298,
-        image: "https://images.unsplash.com/photo-1547658719-da2b51169166?w=600&h=400&fit=crop&auto=format",
+        id: 21, name: "Web Development", price: 8499, duration: "2 Months", level: "Advanced", category: "Web", enrolled: 298,
+        featured: true,
+        track: "Frontend Web",
+        image: U("photo-1547658719-da2b51169166"),
         desc: "Build websites using HTML CSS. Master JavaScript and React framework. Create responsive designs optimize performance.",
         curriculum: ["HTML5 & CSS3 Mastery", "Responsive Web Design", "JavaScript Fundamentals", "React Components & State", "API Integration", "Deployment to Cloud"],
         benefits: ["Build any website", "Master web platforms", "Start freelance career", "Core digital foundation"],
@@ -252,14 +278,14 @@ const DEFAULT_COURSES = [
         ]
     },
     {
-        id: 22, name: "English Communication", price: 5999, duration: "4 Weeks", level: "Beginner", category: "Soft Skills", enrolled: 450,
-        image: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=1200&h=700&fit=crop&auto=format&q=80",
+        id: 22, name: "English Communication", price: 5999, duration: "4 Weeks", level: "Advanced", category: "Soft Skills", enrolled: 450,
+        image: U("photo-1523240795612-9a054b0db644"),
         /** Extra visuals for course detail (English & workplace communication) */
         gallery: [
-            "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=800&h=500&fit=crop&auto=format",
-            "https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&h=500&fit=crop&auto=format",
-            "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=800&h=500&fit=crop&auto=format",
-            "https://images.unsplash.com/photo-1543269865-cbf427effbad?w=800&h=500&fit=crop&auto=format",
+            U("photo-1522071820081-009f0129c71c", 1000),
+            U("photo-1523240795612-9a054b0db644", 1000),
+            U("photo-1551288049-bebda4e38f71", 1000),
+            U("photo-1526374965328-7f61d4dc18c5", 1000),
         ],
         desc: "Improve your English fluency and professional communication. Master public speaking, professional writing, and everyday conversation.",
         curriculum: ["Grammar Fundamentals", "Daily Conversation Practice", "Professional Email Writing", "Public Speaking Techniques", "Vocabulary Building", "Body Language & Soft Skills"],

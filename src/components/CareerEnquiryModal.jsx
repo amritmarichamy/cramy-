@@ -19,7 +19,7 @@ export function markCareerModalSeen() {
 
 const EXPERIENCE_OPTIONS = [
     { value: "", label: "Select experience" },
-    { value: "fresher", label: "Fresher / student" },
+    { value: "fresher", label: "Fresher / Student" },
     { value: "1-3", label: "1–3 years" },
     { value: "3-5", label: "3–5 years" },
     { value: "5-7", label: "5–7 years" },
@@ -65,6 +65,11 @@ export default function CareerEnquiryModal({ open, onClose }) {
         setStatus({ type: null, text: "" });
         if (!name.trim() || !email.trim()) {
             setStatus({ type: "err", text: "Please enter your name and email." });
+            return;
+        }
+        const phoneDigits = phone.replace(/\D/g, "");
+        if (phoneDigits.length < 10) {
+            setStatus({ type: "err", text: "Please enter a valid phone number (at least 10 digits)." });
             return;
         }
         setSending(true);
@@ -173,7 +178,7 @@ export default function CareerEnquiryModal({ open, onClose }) {
                     <form onSubmit={handleSubmit} style={{ display: "grid", gap: 16 }}>
                         <Input label="Full name *" placeholder="Your name" value={name} onChange={(e) => setName(e.target.value)} required />
                         <Input label="Email *" type="email" placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} required />
-                        <Input label="Phone (optional)" type="tel" placeholder="+91 …" value={phone} onChange={(e) => setPhone(e.target.value)} />
+                        <Input label="Phone *" type="tel" placeholder="+91 …" value={phone} onChange={(e) => setPhone(e.target.value)} required />
 
                         <div>
                             <label style={{ display: "block", fontSize: 13, fontWeight: 600, color: T.muted, marginBottom: 8 }}>Work experience</label>

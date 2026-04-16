@@ -1,9 +1,10 @@
 import T from "../theme/theme";
 
-export default function Btn({ children, onClick, variant = "primary", size = "md", style: s, disabled, type = "button", title, ...rest }) {
+export default function Btn({ children, onClick, variant = "primary", size = "md", style: s, disabled, type = "button", title, outlineAccentColor, ...rest }) {
     const pad = size === "sm" ? "7px 16px" : size === "lg" ? "13px 34px" : "9px 22px";
     const fs = size === "sm" ? 12 : size === "lg" ? 15 : 14;
     const radius = size === "sm" ? 10 : 14;
+    const outlineAccent = outlineAccentColor || T.primary;
 
     const styles = {
         primary: {
@@ -13,8 +14,8 @@ export default function Btn({ children, onClick, variant = "primary", size = "md
         },
         outline: {
             background: "transparent",
-            color: T.primary,
-            border: `1.5px solid ${T.primary}60`,
+            color: outlineAccent,
+            border: `1.5px solid ${outlineAccent}60`,
         },
         ghost: {
             background: "transparent",
@@ -53,8 +54,8 @@ export default function Btn({ children, onClick, variant = "primary", size = "md
                 if (variant === "primary") {
                     e.currentTarget.style.boxShadow = `0 16px 36px -8px ${T.primary}65, 0 4px 16px rgba(109, 40, 217, 0.12)`;
                 } else if (variant === "outline") {
-                    e.currentTarget.style.background = `${T.primary}08`;
-                    e.currentTarget.style.borderColor = T.primary;
+                    e.currentTarget.style.background = `${outlineAccent}10`;
+                    e.currentTarget.style.borderColor = outlineAccent;
                 }
             }}
             onMouseLeave={e => {
@@ -63,7 +64,7 @@ export default function Btn({ children, onClick, variant = "primary", size = "md
                     e.currentTarget.style.boxShadow = `0 6px 20px -4px ${T.primary}55, 0 2px 8px rgba(15, 23, 42, 0.06)`;
                 } else if (variant === "outline") {
                     e.currentTarget.style.background = "transparent";
-                    e.currentTarget.style.borderColor = `${T.primary}60`;
+                    e.currentTarget.style.borderColor = `${outlineAccent}60`;
                 }
             }}
         >{children}</button>

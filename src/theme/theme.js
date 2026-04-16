@@ -46,6 +46,9 @@ const T = {
         "Social": "#6D28D9",
         "Language": "#0D9488",
         "Engineering": "#6D28D9",
+        "Soft Skills": "#0D9488",
+        "UI": "#6D28D9",
+        "UI/UX": "#BE185D",
     },
 };
 

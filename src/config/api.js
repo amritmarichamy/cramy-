@@ -1,19 +1,38 @@
 /**
  * API base URL.
- * - Local dev: Vite proxy forwards /api and /uploads to Express on :5001.
- * - Deployed site: same-origin `/api`.
- * Everything goes through a single port.
+ * - Production: same-origin `/api`.
+ * - Dev on localhost/127.0.0.1: Express on :5001 directly (avoids Vite proxy returning index.html for /api).
+ * - LAN dev (e.g. 192.168.x.x): `/api` + Vite proxy, or set VITE_API_BASE to your machine’s IP.
+ * - Override: VITE_API_BASE=http://host:5001
  */
 function getApiBase() {
+    const raw = import.meta.env.VITE_API_BASE;
+    if (typeof raw === "string" && raw.trim()) {
+        const b = raw.trim().replace(/\/$/, "");
+        return b.endsWith("/api") ? b : `${b}/api`;
+    }
+    if (typeof window !== "undefined") {
+        const h = String(window.location.hostname || "").toLowerCase();
+        if (h === "localhost" || h === "127.0.0.1" || h === "::1") {
+            return "http://127.0.0.1:5001/api";
+        }
+    }
     return "/api";
-}
-
-export function getApiOrigin() {
-    return "";
 }
 
 /** JSON API base (…/api). */
 export const API = getApiBase();
+
+export function getApiOrigin() {
+    if (API.startsWith("http://") || API.startsWith("https://")) {
+        try {
+            return new URL(API).origin;
+        } catch {
+            return "";
+        }
+    }
+    return "";
+}
 
 /**
  * Brochure URLs may be stored as /uploads/…, full http(s) URLs, or legacy wrong-port localhost.

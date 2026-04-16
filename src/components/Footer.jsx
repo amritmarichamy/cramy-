@@ -65,8 +65,8 @@ export default function Footer({ setPage }) {
                         </p>
                     </div>
                     {[
-                        { title: "Explore", links: [["Home", "home"], ["Courses", "courses"], ["Services", "services"]] },
-                        { title: "Company", links: [["About Us", "about"], ["Contact", "contact"]] },
+                        { title: "Explore", links: [["Home", "home"], ["Courses", "courses"], ["Services", "services"], ["About Us", "about"], ["Blog", "blog"], ["Contact", "contact"]] },
+                        { title: "Learners", links: [["Sign in", "login"]] },
                     ].map((col, i) => (
                         <div key={i}>
                             <h4 style={{ fontWeight: 700, fontSize: 16, marginBottom: 24, color: T.text }}>{col.title}</h4>
